@@ -1,13 +1,25 @@
 package KiryuEngine.KiryuPhysics.Collision;
 
-import KiryuEngine.KiryuPhysics.RigidBody;
+
+import KiryuEngine.KiryuMath.Quaternion;
+import KiryuEngine.KiryuMath.Vector3;
 
 public class BoxCollider2D extends Collider {
 
   private double size;
+  private final Vector3 halfExtents;
+  private static final float MIN_HALF_EXTENT = 0.001f;
 
   public BoxCollider2D(double size) {
+    this(size,size);
     this.size = size;
+  }
+  public BoxCollider2D(double width, double height) {
+    this.halfExtents = new Vector3(
+        width * 0.5f,
+        height * 0.5f,
+        MIN_HALF_EXTENT
+    );
   }
 
   public void setSize(double size) {
@@ -18,10 +30,17 @@ public class BoxCollider2D extends Collider {
   public double getSize() { return size; }
 
   @Override
-  public void linkRigidBody(RigidBody rigidbody) {
-    if (this.rigidBody != null) return;
+  public Vector3 getCenter() {
+    return this.rigidBody.getPosition();
+  }
 
-    this.rigidBody = rigidbody;
+  @Override
+  public Quaternion getOrientation() {
+    return rigidBody.getQRotation();
+  }
+
+  public Vector3 getHalfExtents() {
+    return halfExtents;
   }
 
 }
