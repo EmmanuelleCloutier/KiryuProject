@@ -1,6 +1,8 @@
 package KiryuEngine.KiryuPhysics.Collision;
 
-import KiryuEngine.KiryuPhysics.RigidBody;
+
+import KiryuEngine.KiryuMath.Quaternion;
+import KiryuEngine.KiryuMath.Vector3;
 
 public class SphereCollider2D extends Collider {
 
@@ -18,10 +20,13 @@ public class SphereCollider2D extends Collider {
     public double getSize() { return rayon; }
 
     @Override
-    public void linkRigidBody(RigidBody rigidbody) {
-        if (this.rigidBody != null) return;
+    public Vector3 getCenter() {
+        return this.rigidBody.getPosition();
+    }
 
-        this.rigidBody = rigidbody;
+    @Override
+    public Quaternion getOrientation() {
+        return new Quaternion();
     }
 
 }
