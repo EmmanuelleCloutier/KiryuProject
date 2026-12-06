@@ -8,6 +8,11 @@ import KiryuEngine.KiryuPhysics.Forces.FrictionGenerator;
 import KiryuEngine.KiryuPhysics.Forces.GravityGenerator;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
+
+import java.util.Set;
+import java.util.HashSet;
 
 import java.util.ArrayList;
 
@@ -38,6 +43,22 @@ public class World {
    */
   private boolean allowGravity = true;
 
+
+  //BROADCOLLISIONs--------
+  //enables the new broad phase collision detection
+  private boolean useBroadPhase = false;
+
+  //broad phase collision detection system
+  private final BroadPhase broadPhase =
+    new BroadPhase(
+        new Vector3(0, 0, 0),
+        2000
+    );
+
+  //potential collision pairs
+  private Set<CollisionPair> potentialCollisions =
+    new HashSet<>();
+
   /*
   * GETTERS
   */
@@ -49,6 +70,19 @@ public class World {
    */
   public boolean isGravityAllowed() {
     return allowGravity;
+  }
+
+  //BROADCOLLISIONs--------
+  public boolean isBroadPhaseEnabled() {
+      return useBroadPhase;
+  }
+
+  public BroadPhase getBroadPhase() {
+      return broadPhase;
+  }
+
+  public Set<CollisionPair> getPotentialCollisions() {
+      return new HashSet<>(potentialCollisions);
   }
 
   //endregion
@@ -72,6 +106,12 @@ public class World {
    */
   public void toggleGravity(){
     this.allowGravity = !allowGravity;
+  }
+
+   //BROADCOLLISIONs--------
+   public void setBroadPhaseEnabled(boolean enabled) {
+    this.useBroadPhase = enabled;
+    potentialCollisions.clear();
   }
 
 //endregion
@@ -241,10 +281,33 @@ public class World {
    * COLLISION MANAGEMENT
    */
   //region
+
+  //selects the appropriate collision detection system
+  public void checkCollisions() {
+
+    if (useBroadPhase) {
+
+        checkBroadPhaseCollisions();
+
+    } else {
+
+        checkLegacyCollisions();
+    }
+  }
+
+  //detects potential collisions using the octree
+  private void checkBroadPhaseCollisions() {
+
+    potentialCollisions =
+        broadPhase.detectCollisions(rigidBodies);
+
+    //TODO : Narrow Phase collision detection
+  }
+
   /**
    * Simple Collision detection
    */
-  public void checkCollisions(){
+  private void checkLegacyCollisions(){ 
 
     // right now this O(n^2), which is kinda bad
     // we need to change this for a quad tree at some point
