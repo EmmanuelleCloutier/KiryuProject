@@ -24,7 +24,7 @@ public class NarrowPhase {
             return false;
         }
 
-        // Box3D vs Box3D.
+        // Box3D vs Box3D
         if (colliderA instanceof BoxCollider3D
             && colliderB instanceof BoxCollider3D) {
 

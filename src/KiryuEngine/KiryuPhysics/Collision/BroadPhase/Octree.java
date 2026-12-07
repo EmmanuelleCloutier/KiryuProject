@@ -81,7 +81,7 @@ public class Octree {
         //check objects stored in the current node
         for (BoundingSphere other : node.getObjects()) {
 
-            // Avoid comparing a body with itself
+            //avoid comparing a body with itself
             if (sphere.getRigidBody() == other.getRigidBody()) {
                 continue;
             }
