@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
 
 import java.util.Set;
 import java.util.HashSet;
@@ -59,6 +60,16 @@ public class World {
   private Set<CollisionPair> potentialCollisions =
     new HashSet<>();
 
+  //NARROWCOLLISIONs--------
+  //enables the narrow phase collision detection
+  private boolean useNarrowPhase = false;
+
+  //narrow phase collision detection system
+  private final NarrowPhase narrowPhase = new NarrowPhase();
+
+  //confirmed collision pairs
+  private Set<CollisionPair> confirmedCollisions =
+      new HashSet<>();
   /*
   * GETTERS
   */
@@ -83,6 +94,19 @@ public class World {
 
   public Set<CollisionPair> getPotentialCollisions() {
       return new HashSet<>(potentialCollisions);
+  }
+
+  //NARROWCOLLISIONs--------
+  public boolean isNarrowPhaseEnabled() {
+      return useNarrowPhase;
+  }
+
+  public NarrowPhase getNarrowPhase() {
+      return narrowPhase;
+  }
+
+  public Set<CollisionPair> getConfirmedCollisions() {
+      return new HashSet<>(confirmedCollisions);
   }
 
   //endregion
@@ -112,6 +136,13 @@ public class World {
    public void setBroadPhaseEnabled(boolean enabled) {
     this.useBroadPhase = enabled;
     potentialCollisions.clear();
+  }
+  
+  //NARROWCOLLISIONs--------
+  public void setNarrowPhaseEnabled(boolean enabled) {
+      this.useNarrowPhase = enabled;
+      potentialCollisions.clear();
+      confirmedCollisions.clear();
   }
 
 //endregion
@@ -295,14 +326,35 @@ public class World {
     }
   }
 
+  //detects actual collisions from potential collision pairs
+  private void checkNarrowPhaseCollisions() {
+
+      for (CollisionPair pair : potentialCollisions) {
+
+          Collider first = pair.getFirst().getCollider();
+          Collider second = pair.getSecond().getCollider();
+
+          if (narrowPhase.intersects(first, second)) {
+
+              confirmedCollisions.add(pair);
+          }
+      }
+  }
+
   //detects potential collisions using the octree
   private void checkBroadPhaseCollisions() {
 
-    potentialCollisions =
-        broadPhase.detectCollisions(rigidBodies);
+      potentialCollisions =
+          broadPhase.detectCollisions(rigidBodies);
 
-    //TODO : Narrow Phase collision detection
+      confirmedCollisions.clear();
+
+      if (useNarrowPhase) {
+          checkNarrowPhaseCollisions();
+      }
   }
+
+  
 
   /**
    * Simple Collision detection
