@@ -4,11 +4,11 @@ package KiryuEngine.KiryuPhysics.Collision;
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 
-public class SphereCollider2D extends Collider {
+public class SphereCollider extends Collider {
 
     private double rayon;
 
-    public SphereCollider2D(double rayon) {
+    public SphereCollider(double rayon) {
         this.rayon = rayon;
     }
 

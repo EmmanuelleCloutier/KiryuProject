@@ -1,6 +1,6 @@
 package Game.code.projectile;
 
-import KiryuEngine.KiryuPhysics.Collision.SphereCollider2D;
+import KiryuEngine.KiryuPhysics.Collision.SphereCollider;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.World;
@@ -39,7 +39,7 @@ public class Projectile {
         type.mass,
         position,
         velocity,
-        new SphereCollider2D(50.f)
+        new SphereCollider(50.f)
     );
     this.rigidBody.setCollisionListener(this::onCollision);
 

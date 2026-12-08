@@ -3,7 +3,7 @@ package Game.codeTP3;
 import KiryuEngine.KiryuMath.Matrix3;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider2D;
 import KiryuEngine.KiryuPhysics.Collision.Collider;
-import KiryuEngine.KiryuPhysics.Collision.SphereCollider2D;
+import KiryuEngine.KiryuPhysics.Collision.SphereCollider;
 import KiryuEngine.KiryuPhysics.InertiaTensor;
 
 public enum Projectile3DType {
@@ -32,11 +32,11 @@ public enum Projectile3DType {
     public class Default{
 
         public static double DEFAULT_BALL_MASS = 5;
-        public static Collider DEFAULT_BALL_COLLIDER = new SphereCollider2D(100);
+        public static Collider DEFAULT_BALL_COLLIDER = new SphereCollider(100);
         public static Matrix3 DEFAULT_BALL_INERTIAMATRIX = InertiaTensor.getSphereInertiaTensor(100, DEFAULT_BALL_MASS);
 
         public static double DEFAULT_CANONBALL_MASS = 15;
-        public static Collider DEFAULT_CANONBALL_COLLIDER = new SphereCollider2D(100);
+        public static Collider DEFAULT_CANONBALL_COLLIDER = new SphereCollider(100);
         public static Matrix3 DEFAULT_CANONBALL_INERTIAMATRIX = InertiaTensor.getSphereInertiaTensor(100, DEFAULT_CANONBALL_MASS);
 
 
