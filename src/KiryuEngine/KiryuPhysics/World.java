@@ -3,6 +3,7 @@ package KiryuEngine.KiryuPhysics;
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.Collision.Collider;
 import KiryuEngine.KiryuPhysics.Collision.Contact;
+import KiryuEngine.KiryuPhysics.Collision.Resolver.CollisionResolver;
 import KiryuEngine.KiryuPhysics.Constraints.Constraint;
 import KiryuEngine.KiryuPhysics.Forces.FrictionGenerator;
 import KiryuEngine.KiryuPhysics.Forces.GravityGenerator;
@@ -34,7 +35,7 @@ public class World {
   /**
    * force generator that applies friction to RigidBodies
    */
-  private final FrictionGenerator frictionGenerator = new FrictionGenerator();
+  private static final FrictionGenerator frictionGenerator = new FrictionGenerator();
   /**
    * list of constraints affecting rigidBodies
    */
@@ -81,6 +82,10 @@ public class World {
    */
   public boolean isGravityAllowed() {
     return allowGravity;
+  }
+
+  public static FrictionGenerator getFrictionGenerator(){
+    return frictionGenerator;
   }
 
   //BROADCOLLISIONs--------
@@ -410,23 +415,33 @@ public class World {
    */
   private void resolveCollisions(){
 
-    for (int i = 0; i < rigidBodies.size() - 1; i++) {
-      for (int j = i + 1; j < rigidBodies.size(); j++) {
-        RigidBody bodyA = rigidBodies.get(i);
-        RigidBody bodyB = rigidBodies.get(j);
-
-        Contact contact = findContactBetween(bodyA, bodyB);
-
-        if (contact == null) {
-          continue;
-        }
-
-        resolveContact(bodyA, bodyB, contact);
+    if (useBroadPhase) {
+      if (useNarrowPhase){
+        CollisionResolver.resolveContacts(this.confirmedCollisions);
       }
-    }
+      else {
+        CollisionResolver.resolveContacts(this.potentialCollisions);
+      }
+    } else {
 
-    for (RigidBody body : rigidBodies) {
-      body.clearContacts();
+      for (int i = 0; i < rigidBodies.size() - 1; i++) {
+        for (int j = i + 1; j < rigidBodies.size(); j++) {
+          RigidBody bodyA = rigidBodies.get(i);
+          RigidBody bodyB = rigidBodies.get(j);
+
+          Contact contact = findContactBetween(bodyA, bodyB);
+
+          if (contact == null) {
+            continue;
+          }
+
+          resolveContact(bodyA, bodyB, contact);
+        }
+      }
+
+      for (RigidBody body : rigidBodies) {
+        body.clearContacts();
+      }
     }
   }
   /**

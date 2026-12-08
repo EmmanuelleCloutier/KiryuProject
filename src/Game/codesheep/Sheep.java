@@ -1,7 +1,7 @@
 
 package Game.codesheep;
 
-import KiryuEngine.KiryuPhysics.Collision.SphereCollider2D;
+import KiryuEngine.KiryuPhysics.Collision.SphereCollider;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuMath.Vector3;
 import java.util.Random;
@@ -40,7 +40,7 @@ public class Sheep {
             mass,
             new Vector3(x, y, 0),
             Vector3.ZERO_VECTOR.copy(),
-            new SphereCollider2D(SIZE/2)
+            new SphereCollider(SIZE/2)
         );
 
         world.addRigidBody(this.rigidBody);
