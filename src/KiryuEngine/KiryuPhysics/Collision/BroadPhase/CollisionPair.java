@@ -1,5 +1,6 @@
 package KiryuEngine.KiryuPhysics.Collision.BroadPhase;
 
+import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.RigidBody;
 
 public class CollisionPair {
@@ -7,9 +8,24 @@ public class CollisionPair {
     private final RigidBody first;
     private final RigidBody second;
 
+    private Vector3 contactPoint;
+    private Vector3 normal;
+    private double penetration;
+
     public CollisionPair(RigidBody first, RigidBody second) {
         this.first = first;
         this.second = second;
+    }
+
+    //sets geometric collision information
+    public void setCollisionData(
+        Vector3 contactPoint,
+        Vector3 normal,
+        double penetration
+    ) {
+        this.contactPoint = contactPoint;
+        this.normal = normal;
+        this.penetration = penetration;
     }
 
     //getters
@@ -20,6 +36,18 @@ public class CollisionPair {
 
     public RigidBody getSecond() {
         return second;
+    }
+
+    public Vector3 getContactPoint() {
+        return contactPoint;
+    }
+
+    public Vector3 getNormal() {
+        return normal;
+    }
+
+    public double getPenetration() {
+        return penetration;
     }
 
     //checks if two pairs contain the same rigid bodies
