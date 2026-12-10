@@ -66,7 +66,7 @@ public class TP4GameManager {
 
         meshs[0] = new Mesh("src/Game/data/models/cochonet/cochonet.obj");
         meshRenderer.addMesh(meshs[0]);
-        projectilesType[0] = Projectile3DTypeTP4.FRUIT;
+        projectilesType[0] = Projectile3DTypeTP4.COCHONET;
 
 
         meshs[1] = new Mesh("src/Game/data/models/fruit/fruit_blue.obj");
@@ -115,12 +115,11 @@ public class TP4GameManager {
 
             compteur++;
             if (compteur > 100) {
-                this.projectileTrace.add(projectiles[currentProjectile].getReferencePoint());
+                this.projectileTrace.add(projectiles[currentProjectile-1].getReferencePoint());
             }
 
-            if (terrain.checkOnGround(this.projectiles[currentProjectile].getPos()) || isProjectileOutsideScreen()) {
+            if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos()) || isProjectileOutsideScreen()) {
                 this.meshThrow = false;
-                currentProjectile ++;
             }
 
         }
@@ -231,24 +230,28 @@ public class TP4GameManager {
             this.projectiles[currentProjectile].setReferencePoint(startShootPosition);
 
             this.startShootPosition = null;
+            currentProjectile ++;
         }
     }
 
 
     public void drawProjBeforeShoot(){
-        if (startShootPosition == null) rotation+=1;
-        Quaternion quat = Quaternion.fromAxisAngle(
-            Vector3.UP_VECTOR.copy(),
-            rotation
-        );
 
-        this.projectiles[currentProjectile].setRotation(quat);
-        this.projectiles[currentProjectile].drawProjectile(this.meshRenderer);
+        if (this.currentProjectile < projectiles.length) {
+            if (startShootPosition == null) rotation += 1;
+            Quaternion quat = Quaternion.fromAxisAngle(
+                    Vector3.UP_VECTOR.copy(),
+                    rotation
+            );
+
+            this.projectiles[currentProjectile].setRotation(quat);
+            this.projectiles[currentProjectile].drawProjectile(this.meshRenderer);
+        }
 
     }
 
     private boolean isProjectileOutsideScreen() {
-        Vector3 position = this.projectiles[currentProjectile].getPos();
+        Vector3 position = this.projectiles[currentProjectile-1].getPos();
 
         return (position.x < 0) || (position.x > sketch.width) || (position.y > sketch.height);
     }
