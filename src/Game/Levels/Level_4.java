@@ -24,9 +24,7 @@ public class Level_4 {
         gameManager.draw();
     }
 
-    public void keyPressed(char key) {
-        gameManager.switchProjectile();
-    }
+    public void keyPressed(char key) { }
 
     public void mousePressed() {
         gameManager.startShoot();

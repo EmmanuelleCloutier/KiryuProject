@@ -16,23 +16,23 @@ public class TP4GameManager {
     private final PApplet sketch;
     private final World world;
 
+    private int[] score = {0, 0}; //équipe blue : 0, équipe rouge : 1
+    private boolean meshThrow = false; //Est ce que un mesh est dans les airs
+    private TerrainTP4 terrain;
+
     //Mesh
     MeshRenderer meshRenderer;
-    Mesh [] meshs = new Mesh[3];
-    Projectile3DTypeTP4[] projectilesType = new Projectile3DTypeTP4[3];
-    int currentMesh = 0;
 
-
+    //Paramètre initiaux du projectile
     private final Vector3 projectileOrigin; //Position initiale du projectile
-
     private Vector3 startShootPosition;
-
-    private TerrainTP4 terrain;
-    private Projectile3DTP4 projectile = null; //projectile lancé
-    private int score = 0;
-
     float rotation = 0;
 
+    //Projectile
+    private Projectile3DTP4[] projectiles = new Projectile3DTP4[7]; //projectile lancé
+    int currentProjectile = 0;
+
+    //Tracé du projectile
     private List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
@@ -61,18 +61,46 @@ public class TP4GameManager {
 
     public void setupMesh(){
 
-        meshs[0] = new Mesh("src/Game/data/models/chocolate/chocolate.obj");
+        Mesh [] meshs = new Mesh[7];
+        Projectile3DTypeTP4[] projectilesType = new Projectile3DTypeTP4[7];
+
+        meshs[0] = new Mesh("src/Game/data/models/cochonet/cochonet.obj");
         meshRenderer.addMesh(meshs[0]);
-        projectilesType[0] = Projectile3DTypeTP4.BALL;
+        projectilesType[0] = Projectile3DTypeTP4.FRUIT;
 
 
-        meshs[1] = new Mesh("src/Game/data/models/cannonball/cannonball.obj");
+        meshs[1] = new Mesh("src/Game/data/models/fruit/fruit_blue.obj");
         meshRenderer.addMesh(meshs[1]);
-        projectilesType[1] = Projectile3DTypeTP4.CANNONBALL;
+        projectilesType[1] = Projectile3DTypeTP4.FRUIT;
 
-        meshs[2] = new Mesh("src/Game/data/models/laser/laser.obj");
+        meshs[2] = new Mesh("src/Game/data/models/fruit/red_fruit.obj");
         meshRenderer.addMesh(meshs[2]);
-        projectilesType[2] = Projectile3DTypeTP4.BAR;
+        projectilesType[2] = Projectile3DTypeTP4.FRUIT;
+
+        meshs[3] = new Mesh("src/Game/data/models/conserve/conserve_blue.obj");
+        meshRenderer.addMesh(meshs[3]);
+        projectilesType[3] = Projectile3DTypeTP4.CONSERVE;
+
+
+        meshs[4] = new Mesh("src/Game/data/models/conserve/conserve_red.obj");
+        meshRenderer.addMesh(meshs[4]);
+        projectilesType[4] = Projectile3DTypeTP4.CONSERVE;
+
+        meshs[5] = new Mesh("src/Game/data/models/chocolat/chocolate_blue.obj");
+        meshRenderer.addMesh(meshs[5]);
+        projectilesType[5] = Projectile3DTypeTP4.CHOCOLAT;
+
+        meshs[6] = new Mesh("src/Game/data/models/chocolat/chocolate_red.obj");
+        meshRenderer.addMesh(meshs[6]);
+        projectilesType[6] = Projectile3DTypeTP4.CHOCOLAT;
+
+        for (int i = 0; i < projectiles.length; i++)
+        projectiles[i] = new Projectile3DTP4(
+                this.projectileOrigin,
+                new Quaternion(),
+                projectilesType[i],
+                meshs[i]
+        );
 
     }
 
@@ -82,20 +110,27 @@ public class TP4GameManager {
 
         world.updatePhysics(deltaTime);
 
-        //Si le projectile sort du terrain on calcul le score avec la distance
-
-        if (this.projectile != null) {
+        //Un Projectile est lancé
+        if (this.meshThrow) {
 
             compteur++;
             if (compteur > 100) {
-                this.projectileTrace.add(projectile.getReferencePoint());
+                this.projectileTrace.add(projectiles[currentProjectile].getReferencePoint());
             }
 
-            if (terrain.checkOnGround(this.projectile.getPos()) || isProjectileOutsideScreen()) {
+            if (terrain.checkOnGround(this.projectiles[currentProjectile].getPos()) || isProjectileOutsideScreen()) {
+                this.meshThrow = false;
+                currentProjectile ++;
+            }
 
-                score += this.terrain.computeScore(this.projectile.getPos());
-                this.projectile.removeProjectile(this.world);
-                this.projectile = null;
+        }
+        if (!this.meshThrow) {
+            if (currentProjectile >= projectiles.length) {
+                this.currentProjectile = 0;
+                //TODO : SI CT LE DERNIER PROJECTILE
+                //CALCULER LE SCORE
+                //RETIRER TOUT LES PROJECTILES DU TERRAIN ET LES REINIT
+                //REMETTRE CURRENT A 0
             }
 
         }
@@ -123,27 +158,24 @@ public class TP4GameManager {
             0
         );
 
-
-
         //draw le terrain
         terrain.draw_terrain(sketch);
 
-        //draw the projectile
-        if (this.projectile != null) {
-            this.projectile.drawProjectile(this.meshRenderer);
-        } else {
-            drawProjBeforeShoot();
+        //draw the projectiles
+        for (int i = 0; i < this.currentProjectile; i++) {
+            this.projectiles[i].drawProjectile(this.meshRenderer);
         }
+        drawProjBeforeShoot();
 
         //draw trace
-        for (Vector3 v : projectileTrace) {
-            sketch.pushMatrix();
-            sketch.translate((float)v.x, (float)v.y, (float)v.z);
-            sketch.sphere(2);
-            sketch.popMatrix();
+        if (meshThrow) {
+            for (Vector3 v : projectileTrace) {
+                sketch.pushMatrix();
+                sketch.translate((float) v.x, (float) v.y, (float) v.z);
+                sketch.sphere(2);
+                sketch.popMatrix();
+            }
         }
-
-
 
         //draw the ui
         this.drawUI();
@@ -158,7 +190,7 @@ public class TP4GameManager {
         sketch.ortho();
 
         //Draw Score
-        String scoreText = "Score: " + score;
+        String scoreText = "Score: " + score[0] + " - "  + score[1];
 
         sketch.textSize(32);
         sketch.fill(255);
@@ -177,46 +209,31 @@ public class TP4GameManager {
     //Input
 
     public void startShoot() {
-        this.startShootPosition = new  Vector3(sketch.mouseX, sketch.mouseY, 0);
+        if (!this.meshThrow ) {
+            this.startShootPosition = new Vector3(sketch.mouseX, sketch.mouseY, 0);
+            System.out.println("LALLLLAAAA");
+        }
     }
 
     //Shoot the projectiles
     public void shoot() {
-        this.projectileTrace.clear();
 
-        if (this.projectile != null) {
-            this.projectile.removeProjectile(this.world);
-        }
+        System.out.println("LOOOOOOOOO");
+        if (!this.meshThrow && this.startShootPosition != null) {
 
-        if (this.startShootPosition != null) {
-
-            //Initial Rotation
-            Quaternion quat = Quaternion.fromAxisAngle(
-                    Vector3.UP_VECTOR.copy(),
-                    rotation
-            );
-
-            this.projectile = new Projectile3DTP4(this.world,
-                    this.projectileOrigin,
-                    quat,
-                    Projectile3DTypeTP4.BALL,
-                    meshs[currentMesh]
-            );
+            this.projectileTrace.clear();
+            this.meshThrow = true;
 
             //Calcul de la trajectoire
             Vector3 endShootPosition = new Vector3(sketch.mouseX, sketch.mouseY, 0);
             Vector3 shootForce = this.startShootPosition.copy().sub(endShootPosition);
-            this.projectile.hit(startShootPosition, shootForce);
-            this.projectile.setReferencePoint(startShootPosition);
+            this.projectiles[currentProjectile].hit(startShootPosition, shootForce, world);
+            this.projectiles[currentProjectile].setReferencePoint(startShootPosition);
 
             this.startShootPosition = null;
-
         }
     }
 
-    public void switchProjectile() {
-        currentMesh = (currentMesh + 1)%3;
-    }
 
     public void drawProjBeforeShoot(){
         if (startShootPosition == null) rotation+=1;
@@ -225,15 +242,13 @@ public class TP4GameManager {
             rotation
         );
 
-        meshRenderer.drawMesh(
-                meshs[currentMesh],
-            this.projectileOrigin,//new Vector3(sketch.width/2f + 100,sketch.height/2f,0),
-            quat
-        );
+        this.projectiles[currentProjectile].setRotation(quat);
+        this.projectiles[currentProjectile].drawProjectile(this.meshRenderer);
+
     }
 
     private boolean isProjectileOutsideScreen() {
-        Vector3 position = projectile.getPos();
+        Vector3 position = this.projectiles[currentProjectile].getPos();
 
         return (position.x < 0) || (position.x > sketch.width) || (position.y > sketch.height);
     }

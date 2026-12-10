@@ -14,7 +14,6 @@ public class Projectile3DTP4 {
     private Vector3 referencePoint; // point utilisé pour dessiner la trajectoire du point de contact
 
     public Projectile3DTP4(
-        World world,
         Vector3 pos,
         Quaternion rotation,
         Projectile3DTypeTP4 ptype,
@@ -28,7 +27,6 @@ public class Projectile3DTP4 {
                 ptype.inertiaMatrix,
                 rotation);
 
-        world.addRigidBody(this.rigidBody);
 
         this.mesh = mesh;
     }
@@ -37,7 +35,10 @@ public class Projectile3DTP4 {
         return this.rigidBody.getPosition();
     }
 
-    public void hit(Vector3 contact, Vector3 force) {
+    public void hit(Vector3 contact, Vector3 force, World world) {
+
+        world.addRigidBody(this.rigidBody);
+
         addForce(force.scale(400));
         this.rigidBody.addTorque(contact, force);
     }
@@ -52,13 +53,19 @@ public class Projectile3DTP4 {
 
     public void drawProjectile(MeshRenderer meshRenderer) {
 
-
-
         meshRenderer.drawMesh(
                 this.mesh,
                 this.rigidBody.getPosition(),
                 this.rigidBody.getQRotation()
         );
+    }
+
+    public void setRotation(Quaternion rotation) {
+        this.rigidBody.setQRotation(rotation);
+    }
+
+    public Quaternion getRotation() {
+        return this.rigidBody.getQRotation();
     }
 
     /**
@@ -78,4 +85,6 @@ public class Projectile3DTP4 {
     public Vector3 getReferencePoint() {
         return new Vector3(getPos()).add(rigidBody.getQRotation().rotate(referencePoint));
     }
+
+
 }

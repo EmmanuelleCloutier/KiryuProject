@@ -8,13 +8,13 @@ import KiryuEngine.KiryuPhysics.InertiaTensor;
 
 public enum Projectile3DTypeTP4 {
 
-    BALL(Default.DEFAULT_BALL_MASS,
+    FRUIT(Default.DEFAULT_BALL_MASS,
             Default.DEFAULT_BALL_COLLIDER,
             Default.DEFAULT_BALL_INERTIAMATRIX),
-    CANNONBALL(Default.DEFAULT_CANONBALL_MASS,
+    CONSERVE(Default.DEFAULT_CANONBALL_MASS,
             Default.DEFAULT_CANONBALL_COLLIDER,
             Default.DEFAULT_CANONBALL_INERTIAMATRIX),
-    BAR(Default.DEFAULT_BAR_MASS,
+    CHOCOLAT(Default.DEFAULT_BAR_MASS,
             Default.DEFAULT_BAR_COLLIDER,
             Default.DEFAULT_BAR_INERTIAMATRIX);
 
