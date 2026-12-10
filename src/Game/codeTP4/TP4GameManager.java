@@ -61,7 +61,7 @@ public class TP4GameManager {
 
     public void setupMesh(){
 
-        meshs[0] = new Mesh("src/Game/data/models/basketball/Basketball.obj");
+        meshs[0] = new Mesh("src/Game/data/models/chocolate/chocolate.obj");
         meshRenderer.addMesh(meshs[0]);
         projectilesType[0] = Projectile3DTypeTP4.BALL;
 
