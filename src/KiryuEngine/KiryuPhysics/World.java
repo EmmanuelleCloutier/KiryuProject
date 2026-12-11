@@ -336,13 +336,18 @@ public class World {
 
       for (CollisionPair pair : potentialCollisions) {
 
-          Collider first = pair.getFirst().getCollider();
-          Collider second = pair.getSecond().getCollider();
+//          Collider first = pair.getFirst().getCollider();
+//          Collider second = pair.getSecond().getCollider();
+//
+//          if (narrowPhase.intersects(first, second)) {
+//
+//              confirmedCollisions.add(pair);
+//          }
 
-          if (narrowPhase.intersects(first, second)) {
-
+        if (narrowPhase.detectCollisions(pair)) {
               confirmedCollisions.add(pair);
           }
+
       }
   }
 

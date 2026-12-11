@@ -2,11 +2,7 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
-import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
-import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
-import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
-import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
-import KiryuEngine.KiryuPhysics.RigidBody;
+
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
@@ -14,7 +10,7 @@ import processing.core.PApplet;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
+
 
 
 public class TP4GameManager {
@@ -22,9 +18,9 @@ public class TP4GameManager {
     private final PApplet sketch;
     private final World world;
 
-    private int[] score = {0, 0}; //équipe blue : 0, équipe rouge : 1
+    private final int[] score = {0, 0}; //équipe blue : 0, équipe rouge : 1
     private boolean meshThrow = false; //Est ce que un mesh est dans les airs
-    private TerrainTP4 terrain;
+    private final TerrainTP4 terrain;
 
     //Mesh
     MeshRenderer meshRenderer;
@@ -35,16 +31,17 @@ public class TP4GameManager {
     float rotation = 0;
 
     //Projectile
-    private Projectile3DTP4[] projectiles = new Projectile3DTP4[7]; //projectile lancé
+    private final Projectile3DTP4[] projectiles = new Projectile3DTP4[7]; //projectile lancé
     int currentProjectile = 0;
 
     //Tracé du projectile
-    private List<Vector3> projectileTrace = new ArrayList<>();
+    private final List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
+    //pas besoin de ca, c'est dans le world
     //collision
-    private BroadPhase broadPhase;
-    private NarrowPhase narrowPhase = new NarrowPhase();
+//    private BroadPhase broadPhase;
+//    private NarrowPhase narrowPhase = new NarrowPhase();
 
     public TP4GameManager(PApplet sketch) {
 
@@ -59,15 +56,22 @@ public class TP4GameManager {
         world = new World();
         world.isGravityAllowed(true);
 
+        world.setBroadPhaseEnabled(true);
+        world.setNarrowPhaseEnabled(true);
+
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
         setupMesh();
 
+        //cette partie est inutile la broad phase est initialiser dans le world
+        // meme chose pour la narrow phase, il faut juste les enable comme
+        // a la ligne 62-63
+
         //Détection de collision
         //Initialiser le broadPhase
-        this.broadPhase = new BroadPhase(
-                new Vector3(sketch.width/2, sketch.height/2, 0),
-                Math.max(sketch.width/2, sketch.height/2) + 100);
+//        this.broadPhase = new BroadPhase(
+//                new Vector3(sketch.width/2, sketch.height/2, 0),
+//                Math.max(sketch.width/2, sketch.height/2) + 100);
 
     }
 
@@ -121,7 +125,7 @@ public class TP4GameManager {
     public void update(float deltaTime) {
 
         world.updatePhysics(deltaTime);
-        updateCollisionDetection();
+        //updateCollisionDetection();
 
         //Un Projectile est lancé
         if (this.meshThrow) {
@@ -180,41 +184,43 @@ public class TP4GameManager {
      */
     public void resetGame() {
 
-        for (int i = 0; i < projectiles.length; i++) {
-            projectiles[i].reloadProjectile(
-                    world,
-                    projectileOrigin,
-                    Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
+        for (Projectile3DTP4 projectile : projectiles) {
+            projectile.reloadProjectile(
+                world,
+                projectileOrigin,
+                Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
         }
         this.currentProjectile = 0;
     }
 
-    public void updateCollisionDetection() {
-        /**
-        //Détection de projectile entre eux
-        List<RigidBody> rigidBodies = new ArrayList<>();
-        for (int i = 0; i < currentProjectile; i++) {
-            rigidBodies.add(projectiles[i].getRigidBody());
-        }
+    //le world update deja les collisions
 
-        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
-
-         //for all pair in pairs
-         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
-
-        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
-         */
-
-        //Collision plan-projectile
-
-        for (int i = 0; i < currentProjectile; i++) {
-            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
-                //System.out.println("num proj : " + i + " - terrain");
-            }
-        }
-
-
-    }
+//    public void updateCollisionDetection() {
+//        /**
+//        //Détection de projectile entre eux
+//        List<RigidBody> rigidBodies = new ArrayList<>();
+//        for (int i = 0; i < currentProjectile; i++) {
+//            rigidBodies.add(projectiles[i].getRigidBody());
+//        }
+//
+//        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
+//
+//         //for all pair in pairs
+//         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
+//
+//        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
+//         */
+//
+//        //Collision plan-projectile
+//
+//        for (int i = 0; i < currentProjectile; i++) {
+//            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
+//                //System.out.println("num proj : " + i + " - terrain");
+//            }
+//        }
+//
+//
+//    }
 
 //draw
 
@@ -224,11 +230,11 @@ public class TP4GameManager {
         sketch.lights();
 
         sketch.camera(
-            sketch.width/2,
-                sketch.height/2,
+            sketch.width/2f,
+                sketch.height/2f,
             1000,
-            sketch.width/2,
-            sketch.height/2,
+            sketch.width/2f,
+            sketch.height/2f,
             0,
             0,
             1,
@@ -271,7 +277,7 @@ public class TP4GameManager {
 
         sketch.textSize(32);
         sketch.fill(255);
-        sketch.text(scoreText, sketch.width/2, 32);
+        sketch.text(scoreText, sketch.width/2f, 32);
 
         //Tracer la visé
         if (this.startShootPosition != null) {

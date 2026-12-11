@@ -1,6 +1,7 @@
 package KiryuEngine.KiryuPhysics.Collision.BroadPhase;
 
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.CollisionData;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
 import KiryuEngine.KiryuPhysics.Collision.Collider;
@@ -52,10 +53,41 @@ public class BroadPhase {
                     continue;
                 }
 
-                //add the pair without duplicates
-                collisionPairs.add(
-                    new CollisionPair(first, second)
+                CollisionPair pair = new CollisionPair(first,second);
+
+
+                Vector3 difference = new Vector3(second.getPosition())
+                    .sub(first.getPosition());
+
+                double distance = difference.getLength();
+                Vector3 normal = new Vector3();
+                // Avoid an undefined collision normal.
+                if (distance < 1e-8) {
+                    normal.set(0,1,0);
+                }
+
+                normal.set(difference);
+                normal.scale(1.0/distance);
+
+                Vector3 contactPoint = new Vector3(
+                    first.getPosition())
+                        .add(new Vector3(normal)
+                            .scale(first.getCollider().getSize())
+                        );
+
+                CollisionData data = new CollisionData(
+                    first.getCollider(),
+                    second.getCollider(),
+                    contactPoint,
+                    normal,
+                    distance
                 );
+
+                pair.setCollisionData(data);
+
+                
+                //add the pair without duplicates
+                collisionPairs.add(pair);
             }
         }
 
