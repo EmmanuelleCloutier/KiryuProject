@@ -2,6 +2,7 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
 import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
@@ -199,15 +200,16 @@ public class TP4GameManager {
         Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
 
         if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
+         */
 
         //Collision plan-projectile
 
-        for (int i = 0; i <= currentProjectile; i++) {
-            if (narrowPhase.intersects(projectiles[i].getRigidBody().getCollider()), terrain.getSol()) {
-
+        for (int i = 0; i < currentProjectile; i++) {
+            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
+                //System.out.println("num proj : " + i + " - terrain");
             }
         }
-         */
+
 
     }
 
@@ -308,7 +310,7 @@ public class TP4GameManager {
 
     public void drawProjBeforeShoot(){
 
-        if (this.currentProjectile < projectiles.length) {
+        if (this.currentProjectile < projectiles.length && !meshThrow) {
             if (startShootPosition == null) rotation += 1;
             Quaternion quat = Quaternion.fromAxisAngle(
                     Vector3.UP_VECTOR.copy(),

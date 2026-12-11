@@ -2,6 +2,7 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
@@ -25,7 +26,7 @@ public class Projectile3DTP4 {
         this.rigidBody = new RigidBody(ptype.mass,
                 pos,
                 Vector3.ZERO_VECTOR.copy(),
-                ptype.collider,
+                new BoxCollider3D(ptype.colliderDim.x, ptype.colliderDim.y, ptype.colliderDim.z),
                 ptype.inertiaMatrix,
                 rotation);
 
@@ -45,10 +46,11 @@ public class Projectile3DTP4 {
                 proj_type.mass,
                 pos,
                 Vector3.ZERO_VECTOR.copy(),
-                proj_type.collider,
+                new BoxCollider3D(proj_type.colliderDim.x, proj_type.colliderDim.y, proj_type.colliderDim.z),
                 proj_type.inertiaMatrix,
                 rotation
         );
+
     }
 
     public Vector3 getPos() {
