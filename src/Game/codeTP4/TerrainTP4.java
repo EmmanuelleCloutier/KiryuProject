@@ -2,6 +2,7 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.Plane;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import processing.core.PApplet;
 
@@ -10,19 +11,18 @@ public class TerrainTP4 {
     float y; //Position en hauteur du terrain
     float depth;
     float width;
+    float height = 20;
 
-    RigidBody sol;
+    Plane sol;
 
     public TerrainTP4(float y, float width, float depth) {
         this.y = y;
         this.width = width;
         this.depth = depth;
 
-        this.sol = new RigidBody(1,
+        Plane sol = new Plane(
                 new Vector3(width/2, this.y, 0),
-                Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width, 5, depth)
-                );
+                new Vector3(0,-1,0));
     }
 
     public void draw_terrain(PApplet sketch) {
@@ -32,8 +32,8 @@ public class TerrainTP4 {
         sketch.stroke(255);
 
         sketch.translate(width/2, this.y, 0);
-        sketch.fill(75,0,0);
-        sketch.box(width, 5, depth);
+        sketch.fill(0,100,0);
+        sketch.box(width, height, depth);
 
         sketch.popMatrix();
 
@@ -49,7 +49,7 @@ public class TerrainTP4 {
 
     }
 
-    public RigidBody getSol() {
+    public Plane getSol() {
         return sol;
     }
 }

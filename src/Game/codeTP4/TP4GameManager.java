@@ -2,6 +2,10 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
+import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
@@ -9,6 +13,7 @@ import processing.core.PApplet;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 
 public class TP4GameManager {
@@ -36,7 +41,12 @@ public class TP4GameManager {
     private List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
+    //collision
+    private BroadPhase broadPhase;
+    private NarrowPhase narrowPhase = new NarrowPhase();
+
     public TP4GameManager(PApplet sketch) {
+
         this.sketch = sketch;
 
         this.terrain = new TerrainTP4(
@@ -49,13 +59,14 @@ public class TP4GameManager {
         world.isGravityAllowed(true);
 
         meshRenderer = new MeshRenderer(this.sketch);
-
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
-
         setupMesh();
 
-        //shoot();
-
+        //Détection de collision
+        //Initialiser le broadPhase
+        this.broadPhase = new BroadPhase(
+                new Vector3(sketch.width/2, sketch.height/2, 0),
+                Math.max(sketch.width/2, sketch.height/2) + 100);
 
     }
 
@@ -109,6 +120,7 @@ public class TP4GameManager {
     public void update(float deltaTime) {
 
         world.updatePhysics(deltaTime);
+        updateCollisionDetection();
 
         //Un Projectile est lancé
         if (this.meshThrow) {
@@ -139,20 +151,46 @@ public class TP4GameManager {
 
                 //TODO : SI CT LE DERNIER PROJECTILE
                 //CALCULER LE SCORE
-                //RETIRER TOUT LES PROJECTILES DU TERRAIN ET LES REINIT
-                //REMETTRE CURRENT A 0
-                for (int i = 0; i < projectiles.length; i++) {
-                    projectiles[i].reloadProjectile(
-                            world,
-                            projectileOrigin,
-                            Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
-                }
-                this.currentProjectile = 0;
-            }
+                this.resetGame();
 
+            }
+        }
+    }
+
+    /**
+     * Permet de réinitialiser le jeu entre deux parties (n'affecte pas le score)
+     */
+    public void resetGame() {
+
+        for (int i = 0; i < projectiles.length; i++) {
+            projectiles[i].reloadProjectile(
+                    world,
+                    projectileOrigin,
+                    Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
+        }
+        this.currentProjectile = 0;
+    }
+
+    public void updateCollisionDetection() {
+        /**
+        //Détection de projectile entre eux
+        List<RigidBody> rigidBodies = new ArrayList<>();
+        for (int i = 0; i < currentProjectile; i++) {
+            rigidBodies.add(projectiles[i].getRigidBody());
         }
 
+        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
 
+        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
+
+        //Collision plan-projectile
+
+        for (int i = 0; i <= currentProjectile; i++) {
+            if (narrowPhase.intersects(projectiles[i].getRigidBody().getCollider()), terrain.getSol()) {
+
+            }
+        }
+         */
 
     }
 

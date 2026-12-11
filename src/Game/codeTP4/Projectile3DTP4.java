@@ -55,6 +55,8 @@ public class Projectile3DTP4 {
         return this.rigidBody.getPosition();
     }
 
+    public RigidBody getRigidBody() { return rigidBody;}
+
     public void hit(Vector3 contact, Vector3 force, World world) {
 
         world.addRigidBody(this.rigidBody);
