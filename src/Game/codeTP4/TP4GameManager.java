@@ -199,6 +199,9 @@ public class TP4GameManager {
 
         Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
 
+         //for all pair in pairs
+         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
+
         if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
          */
 
