@@ -1,0 +1,98 @@
+package Game.codeTP4;
+
+import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
+import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.Plane;
+import KiryuEngine.KiryuPhysics.RigidBody;
+import processing.core.PApplet;
+
+public class TerrainTP4 {
+
+    float y; //Position en hauteur du terrain
+    float depth;
+    float width;
+    float height = 20;
+
+    Plane sol;
+    Plane [] mur = new Plane[4];
+
+
+    public TerrainTP4(float y, float width, float depth) {
+        this.y = y;
+        this.width = width;
+        this.depth = depth;
+
+        this.sol = new Plane(
+                new Vector3(width/2, this.y, 0),
+                new Vector3(0,-1,0));
+
+        this.mur[0] = new Plane(
+        new Vector3(0, this.y, 0),
+                new Vector3(1,0,0)
+        ); //Mur gauche
+
+        this.mur[1] = new Plane(
+                new Vector3(width, this.y, 0),
+                new Vector3(-1,0,0)
+        ); //Mur droit
+
+        this.mur[2] = new Plane(
+                new Vector3(width/2, this.y, depth/2),
+                new Vector3(0,0,-1)
+        ); //Mur derrière
+
+        this.mur[3] = new Plane(
+                new Vector3(width/2, this.y, -depth/2),
+                new Vector3(0,0,1)
+        ); //Mur devant
+    }
+
+    public void draw_terrain(PApplet sketch) {
+
+        sketch.pushMatrix();
+
+        sketch.stroke(255);
+
+        sketch.translate(width/2, this.y, 0);
+        sketch.fill(0,100,0);
+        sketch.box(width, height, depth);
+
+        sketch.popMatrix();
+
+    }
+
+    /**
+     * Renvoi si le projectile a touché ou dépassé le sol
+     * @param pos : la position du projectile
+     * @return
+     */
+    public boolean checkOnGround(Vector3 pos) {
+        return pos.y > this.y;
+
+    }
+
+    public Plane getSol() {
+        return sol;
+    }
+
+    /**
+     * Retourne le premier plan du terrain avec lequel la box intersect
+     */
+    public Plane intersect(NarrowPhase np, BoxCollider3D boxCollider) {
+
+        for (int i = 0; i < mur.length; i++) {
+            if (np.intersects(boxCollider, mur[i])) {
+                //System.out.println("mur : " + i);
+                return mur[i];
+            }
+        }
+
+        if (np.intersects(boxCollider, sol)) {
+            //System.out.println("sol");
+            return sol;
+        }
+
+        return null;
+    }
+}

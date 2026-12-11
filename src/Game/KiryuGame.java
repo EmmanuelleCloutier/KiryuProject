@@ -4,6 +4,7 @@ package Game;
 import Game.Levels.Level_1;
 import Game.Levels.Level_2;
 import Game.Levels.Level_3;
+import Game.Levels.Level_4;
 import Game.UI.MainMenu;
 
 import KiryuEngine.KiryuCore.KiryuTime;
@@ -18,7 +19,8 @@ public class KiryuGame extends PApplet {
         MENU,
         LEVEL_1,
         LEVEL_2,
-        LEVEL_3
+        LEVEL_3,
+        LEVEL_4
     }
 
     private GameState currentState = GameState.MENU;
@@ -27,6 +29,7 @@ public class KiryuGame extends PApplet {
     private Level_1 level1;
     private Level_2 level2;
     private Level_3 level3;
+    private Level_4 level4;
 
     public static void main(String[] args) {
         PApplet.main("Game.KiryuGame");
@@ -72,6 +75,11 @@ public class KiryuGame extends PApplet {
                 level3.update(deltaTime);
                 level3.draw();
                 break;
+
+            case LEVEL_4:
+                level4.update(deltaTime);
+                level4.draw();
+                break;
         }
     }
 
@@ -98,7 +106,12 @@ public class KiryuGame extends PApplet {
                     currentState = GameState.LEVEL_3;
                 }
 
-                else if (choice == 4){
+                else if (choice == 4) {
+                    level4 = new Level_4(this);
+                    currentState = GameState.LEVEL_4;
+                }
+
+                else if (choice == 5){
                     exit();
                 }
                 break;
@@ -113,6 +126,10 @@ public class KiryuGame extends PApplet {
 
             case LEVEL_3:
                 level3.mousePressed();
+                break;
+
+            case LEVEL_4:
+                level4.mousePressed();
                 break;
         }
     }
@@ -134,6 +151,10 @@ public class KiryuGame extends PApplet {
 
             case LEVEL_3:
                 level3.mouseReleased();
+                break;
+
+            case LEVEL_4:
+                level4.mouseReleased();
                 break;
         }
     }
@@ -161,6 +182,11 @@ public class KiryuGame extends PApplet {
             case LEVEL_3:
                 level3.keyPressed(key);
                 break;
+
+            case LEVEL_4:
+                level4.keyPressed(key);
+                break;
+
             default:
                 break;
         }

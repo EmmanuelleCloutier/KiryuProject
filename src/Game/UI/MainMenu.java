@@ -23,7 +23,8 @@ public class MainMenu {
         drawButton("LEVEL 1 - PROJECTILES", app.height * 0.45f);
         drawButton("LEVEL 2 - SHEEP", app.height * 0.55f);
         drawButton("LEVEL 3 - PROJECTILES 3D", app.height * 0.65f);
-        drawButton("EXIT", app.height * 0.75f);
+        drawButton("LEVEL 4 - PETANQUE", app.height * 0.75f);
+        drawButton("EXIT", app.height * 0.85f);
     }
 
     private void drawButton(String text, float y) {
@@ -55,6 +56,9 @@ public class MainMenu {
         }
         if (isInsideButton(mouseX, mouseY, app.height * 0.75f)) {
             return 4;
+        }
+        if (isInsideButton(mouseX, mouseY, app.height * 0.85f)) {
+            return 5;
         }
 
         return 0;
