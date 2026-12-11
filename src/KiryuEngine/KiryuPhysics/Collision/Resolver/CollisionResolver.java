@@ -31,13 +31,7 @@ public class CollisionResolver {
     }
 
     //TEMP
-    CollisionData data = new CollisionData(
-        bodyA.getCollider(),
-        bodyB.getCollider(),
-        new Vector3(),
-        new Vector3(),
-        1.f
-    );
+    CollisionData data = collisionPair.getCollisionData();
 
 
     resolvePenetration(bodyA, bodyB, data, inverseMassSum);
