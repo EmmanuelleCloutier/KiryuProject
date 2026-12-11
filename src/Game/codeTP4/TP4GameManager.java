@@ -2,11 +2,7 @@ package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
-import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
-import KiryuEngine.KiryuPhysics.Collision.BroadPhase.BroadPhase;
-import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
-import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
-import KiryuEngine.KiryuPhysics.RigidBody;
+
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
@@ -14,7 +10,7 @@ import processing.core.PApplet;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
+
 
 
 public class TP4GameManager {
@@ -22,9 +18,9 @@ public class TP4GameManager {
     private final PApplet sketch;
     private final World world;
 
-    private int[] score = {0, 0}; //équipe blue : 0, équipe rouge : 1
+    private final int[] score = {0, 0}; //équipe blue : 0, équipe rouge : 1
     private boolean meshThrow = false; //Est ce que un mesh est dans les airs
-    private TerrainTP4 terrain;
+    private final TerrainTP4 terrain;
 
     //Mesh
     MeshRenderer meshRenderer;
@@ -35,11 +31,11 @@ public class TP4GameManager {
     float rotation = 0;
 
     //Projectile
-    private Projectile3DTP4[] projectiles = new Projectile3DTP4[7]; //projectile lancé
+    private final Projectile3DTP4[] projectiles = new Projectile3DTP4[7]; //projectile lancé
     int currentProjectile = 0;
 
     //Tracé du projectile
-    private List<Vector3> projectileTrace = new ArrayList<>();
+    private final List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
     //pas besoin de ca, c'est dans le world
@@ -188,11 +184,11 @@ public class TP4GameManager {
      */
     public void resetGame() {
 
-        for (int i = 0; i < projectiles.length; i++) {
-            projectiles[i].reloadProjectile(
-                    world,
-                    projectileOrigin,
-                    Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
+        for (Projectile3DTP4 projectile : projectiles) {
+            projectile.reloadProjectile(
+                world,
+                projectileOrigin,
+                Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
         }
         this.currentProjectile = 0;
     }
@@ -234,11 +230,11 @@ public class TP4GameManager {
         sketch.lights();
 
         sketch.camera(
-            sketch.width/2,
-                sketch.height/2,
+            sketch.width/2f,
+                sketch.height/2f,
             1000,
-            sketch.width/2,
-            sketch.height/2,
+            sketch.width/2f,
+            sketch.height/2f,
             0,
             0,
             1,
@@ -281,7 +277,7 @@ public class TP4GameManager {
 
         sketch.textSize(32);
         sketch.fill(255);
-        sketch.text(scoreText, sketch.width/2, 32);
+        sketch.text(scoreText, sketch.width/2f, 32);
 
         //Tracer la visé
         if (this.startShootPosition != null) {
