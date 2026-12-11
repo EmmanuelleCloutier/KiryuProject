@@ -148,13 +148,30 @@ public class TP4GameManager {
         }
         if (!this.meshThrow) {
             if (currentProjectile >= projectiles.length) {
-
-                //TODO : SI CT LE DERNIER PROJECTILE
-                //CALCULER LE SCORE
+                
+                this.computeScore();
                 this.resetGame();
 
             }
         }
+    }
+
+    /**
+     * Détermine l'équipe gagnante et modifie le score en conséquence
+     */
+    public void computeScore() {
+        double minDistance = this.projectiles[0].getPos().distance(this.projectiles[1].getPos());
+        int minId = 1;
+
+        for (int i = 2; i < projectiles.length; i++) {
+            double dist = this.projectiles[0].getPos().distance(this.projectiles[i].getPos());
+            if (dist < minDistance) {
+                minDistance = dist;
+                minId = i;
+            }
+        }
+
+        score[(minId+1)%2]++;
     }
 
     /**
