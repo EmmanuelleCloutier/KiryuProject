@@ -42,9 +42,10 @@ public class TP4GameManager {
     private List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
+    //pas besoin de ca, c'est dans le world
     //collision
-    private BroadPhase broadPhase;
-    private NarrowPhase narrowPhase = new NarrowPhase();
+//    private BroadPhase broadPhase;
+//    private NarrowPhase narrowPhase = new NarrowPhase();
 
     public TP4GameManager(PApplet sketch) {
 
@@ -59,15 +60,22 @@ public class TP4GameManager {
         world = new World();
         world.isGravityAllowed(true);
 
+        world.setBroadPhaseEnabled(true);
+        world.setNarrowPhaseEnabled(true);
+
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
         setupMesh();
 
+        //cette partie est inutile la broad phase est initialiser dans le world
+        // meme chose pour la narrow phase, il faut juste les enable comme
+        // a la ligne 62-63
+
         //Détection de collision
         //Initialiser le broadPhase
-        this.broadPhase = new BroadPhase(
-                new Vector3(sketch.width/2, sketch.height/2, 0),
-                Math.max(sketch.width/2, sketch.height/2) + 100);
+//        this.broadPhase = new BroadPhase(
+//                new Vector3(sketch.width/2, sketch.height/2, 0),
+//                Math.max(sketch.width/2, sketch.height/2) + 100);
 
     }
 
@@ -189,32 +197,34 @@ public class TP4GameManager {
         this.currentProjectile = 0;
     }
 
-    public void updateCollisionDetection() {
-        /**
-        //Détection de projectile entre eux
-        List<RigidBody> rigidBodies = new ArrayList<>();
-        for (int i = 0; i < currentProjectile; i++) {
-            rigidBodies.add(projectiles[i].getRigidBody());
-        }
+    //le world update deja les collisions
 
-        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
-
-         //for all pair in pairs
-         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
-
-        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
-         */
-
-        //Collision plan-projectile
-
-        for (int i = 0; i < currentProjectile; i++) {
-            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
-                //System.out.println("num proj : " + i + " - terrain");
-            }
-        }
-
-
-    }
+//    public void updateCollisionDetection() {
+//        /**
+//        //Détection de projectile entre eux
+//        List<RigidBody> rigidBodies = new ArrayList<>();
+//        for (int i = 0; i < currentProjectile; i++) {
+//            rigidBodies.add(projectiles[i].getRigidBody());
+//        }
+//
+//        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
+//
+//         //for all pair in pairs
+//         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
+//
+//        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
+//         */
+//
+//        //Collision plan-projectile
+//
+//        for (int i = 0; i < currentProjectile; i++) {
+//            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
+//                //System.out.println("num proj : " + i + " - terrain");
+//            }
+//        }
+//
+//
+//    }
 
 //draw
 
