@@ -129,7 +129,7 @@ public class TP4GameManager {
     public void update(float deltaTime) {
 
         world.updatePhysics(deltaTime);
-        updateCollisionDetection();
+        //updateCollisionDetection();
 
         //Un Projectile est lancé
         if (this.meshThrow) {
