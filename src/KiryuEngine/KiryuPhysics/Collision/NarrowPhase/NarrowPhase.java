@@ -1,8 +1,10 @@
 package KiryuEngine.KiryuPhysics.Collision.NarrowPhase;
 
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.CollisionPair;
 import KiryuEngine.KiryuPhysics.Collision.Collider;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -82,4 +84,36 @@ public class NarrowPhase {
 
         return collisions;
     }
+
+
+    public boolean detectCollisions(
+        CollisionPair pair
+    ) {
+        Collider colliderA = pair.getFirst().getCollider();
+        Collider colliderB = pair.getSecond().getCollider();
+
+        CollisionData collisions = null;
+
+        if (colliderA == null || colliderB == null || colliderA == colliderB) {
+            return false;
+        }
+
+        if (colliderA.isDeactivated() || colliderB.isDeactivated()) {
+            return false;
+        }
+
+        // Box3D vs Box3D
+        if (colliderA instanceof BoxCollider3D boxA
+            && colliderB instanceof BoxCollider3D boxB) {
+
+            collisions = SAT.intersectsGenerateData(boxA,boxB);
+
+            pair.setCollisionData(collisions);
+        }
+
+        return collisions != null;
+    }
+
+
+
 }
