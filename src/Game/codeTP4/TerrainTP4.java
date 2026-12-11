@@ -1,20 +1,28 @@
 package Game.codeTP4;
 
 import KiryuEngine.KiryuMath.Vector3;
+import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import KiryuEngine.KiryuPhysics.RigidBody;
 import processing.core.PApplet;
 
 public class TerrainTP4 {
 
-    int height; //Largeur du terrain
-    float x; //Position sur l'axe x du terrain
     float y; //Position en hauteur du terrain
-    int scale = 325;
-    float z = -100;
+    float depth;
+    float width;
 
-    public TerrainTP4(int height, float x, float y) {
-        this.height = height;
-        this.x = x;
+    RigidBody sol;
+
+    public TerrainTP4(float y, float width, float depth) {
         this.y = y;
+        this.width = width;
+        this.depth = depth;
+
+        this.sol = new RigidBody(1,
+                new Vector3(width/2, this.y, 0),
+                Vector3.ZERO_VECTOR.copy(),
+                new BoxCollider3D(width, 5, depth)
+                );
     }
 
     public void draw_terrain(PApplet sketch) {
@@ -23,49 +31,10 @@ public class TerrainTP4 {
 
         sketch.stroke(255);
 
-        sketch.translate(this.x, this.y, this.z);
-        sketch.box(10, 10, 10);
-
-        sketch.translate(scale/2, 0, 0);
+        sketch.translate(width/2, this.y, 0);
         sketch.fill(75,0,0);
-        sketch.box(scale, height, 0);
+        sketch.box(width, 5, depth);
 
-        sketch.translate(3*scale/4, 0, 0);
-        sketch.fill(205,75,0);
-        sketch.box(scale/2, height, 0);
-
-        sketch.translate(3*scale/8, 0, 0);
-        sketch.fill(205,205,0);
-        sketch.box(scale/4, height, 0);
-
-        sketch.translate(3*scale/16, 0, 0);
-        sketch.fill(50,205,50);
-        sketch.box(scale/8, height, 0);
-
-        /**
-        sketch.translate(this.x, this.y, 0);
-        sketch.rotateZ(PConstants.PI/2);
-        sketch.rotateX(PConstants.PI/2);
-        sketch.fill(255);
-        sketch.box(10, 10, 10);
-
-        sketch.translate(0, 0, -200);
-        sketch.fill(205,0,0);
-        sketch.box(width, 1, 400);
-
-        sketch.translate(0, 0, -300);
-        sketch.fill(205,75,0);
-        sketch.box(width, 1, 200);
-
-        sketch.translate(0, 0, -150);
-        sketch.fill(205,205,0);
-        sketch.box(width, 1, 100);
-
-        sketch.translate(0, 0, -75);
-        sketch.fill(50,205,50);
-        sketch.box(width, 1, 50);
-
-         */
         sketch.popMatrix();
 
     }
@@ -76,40 +45,11 @@ public class TerrainTP4 {
      * @return
      */
     public boolean checkOnGround(Vector3 pos) {
-        return pos.y > this.y+(this.height/2);
+        return pos.y > this.y;
 
     }
 
-    /**
-     * retourne si le projectile est à l'intérieur du terrain (il n'a pas dépassé le fond du terrain
-     * @param pos : la position du projectile
-     * @return
-     */
-    public boolean checkOutside(Vector3 pos) {
-        return pos.x < this.x + ((15*scale)/8.f);
+    public RigidBody getSol() {
+        return sol;
     }
-
-    /**
-     * renvoi le nombre de point en fonction de la distance à l'origine en profondeur
-     * @param pos
-     * @return
-     */
-    public int computeScore(Vector3 pos) {
-
-        if (!checkOutside(pos) || pos.x < this.x) {
-            return 0;
-        } else if (pos.x < this.x + scale) {
-            return 1;
-        } else if (pos.x < this.x + (scale*3)/2) {
-            return 2;
-        } else if (pos.x < this.x + (scale*7)/4) {
-            return 3;
-        } else {
-            return 4;
-        }
-
-    }
-
-
-
 }

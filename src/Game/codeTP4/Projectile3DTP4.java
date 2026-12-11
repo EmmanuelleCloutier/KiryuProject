@@ -10,8 +10,10 @@ import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
 public class Projectile3DTP4 {
 
     private final Mesh mesh;
-    private final RigidBody rigidBody;
+    private RigidBody rigidBody;
     private Vector3 referencePoint; // point utilisé pour dessiner la trajectoire du point de contact
+
+    private Projectile3DTypeTP4 proj_type;
 
     public Projectile3DTP4(
         Vector3 pos,
@@ -27,8 +29,26 @@ public class Projectile3DTP4 {
                 ptype.inertiaMatrix,
                 rotation);
 
+        this.proj_type = ptype;
 
         this.mesh = mesh;
+    }
+
+    /**
+     * Permet de réinitialiser le rigid body
+     */
+    public void reloadProjectile(World world, Vector3 pos, Quaternion rotation) {
+
+        world.removeRigidBody(this.rigidBody);
+
+        this.rigidBody = new RigidBody(
+                proj_type.mass,
+                pos,
+                Vector3.ZERO_VECTOR.copy(),
+                proj_type.collider,
+                proj_type.inertiaMatrix,
+                rotation
+        );
     }
 
     public Vector3 getPos() {

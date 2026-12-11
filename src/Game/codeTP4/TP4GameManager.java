@@ -40,9 +40,9 @@ public class TP4GameManager {
         this.sketch = sketch;
 
         this.terrain = new TerrainTP4(
-            400,
-            sketch.width * 0.35f,
-            sketch.height/2
+            sketch.height*0.95f,
+                this.sketch.width,
+                1000
         );
 
         world = new World();
@@ -118,18 +118,36 @@ public class TP4GameManager {
                 this.projectileTrace.add(projectiles[currentProjectile-1].getReferencePoint());
             }
 
-            if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos()) || isProjectileOutsideScreen()) {
+            ///A RETIRER QUAND ON AURA MIS 4 RIGIDBODY SUR CHAQUE MUR //TODO
+            //On veut lancer le cochonet sur le terrain
+            if (isProjectileOutsideScreen()) {
+                currentProjectile -= 1;
+                projectiles[currentProjectile].reloadProjectile(
+                        world,
+                        projectileOrigin,
+                        Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
+                this.meshThrow = false;
+            }
+
+            else if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos())) {
                 this.meshThrow = false;
             }
 
         }
         if (!this.meshThrow) {
             if (currentProjectile >= projectiles.length) {
-                this.currentProjectile = 0;
+
                 //TODO : SI CT LE DERNIER PROJECTILE
                 //CALCULER LE SCORE
                 //RETIRER TOUT LES PROJECTILES DU TERRAIN ET LES REINIT
                 //REMETTRE CURRENT A 0
+                for (int i = 0; i < projectiles.length; i++) {
+                    projectiles[i].reloadProjectile(
+                            world,
+                            projectileOrigin,
+                            Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
+                }
+                this.currentProjectile = 0;
             }
 
         }
@@ -189,7 +207,7 @@ public class TP4GameManager {
         sketch.ortho();
 
         //Draw Score
-        String scoreText = "Score: " + score[0] + " - "  + score[1];
+        String scoreText = "Bleu: " + score[0] + " - Rouge: "  + score[1];
 
         sketch.textSize(32);
         sketch.fill(255);
@@ -210,14 +228,12 @@ public class TP4GameManager {
     public void startShoot() {
         if (!this.meshThrow ) {
             this.startShootPosition = new Vector3(sketch.mouseX, sketch.mouseY, 0);
-            System.out.println("LALLLLAAAA");
         }
     }
 
     //Shoot the projectiles
     public void shoot() {
 
-        System.out.println("LOOOOOOOOO");
         if (!this.meshThrow && this.startShootPosition != null) {
 
             this.projectileTrace.clear();
@@ -253,6 +269,6 @@ public class TP4GameManager {
     private boolean isProjectileOutsideScreen() {
         Vector3 position = this.projectiles[currentProjectile-1].getPos();
 
-        return (position.x < 0) || (position.x > sketch.width) || (position.y > sketch.height);
+        return (position.x < 0) || (position.x > sketch.width);
     }
 }
