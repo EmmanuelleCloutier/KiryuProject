@@ -130,7 +130,7 @@ public class SAT {
         }
 
         // Orient normal from boxA toward boxB using box centers
-        Vector3 centerDelta = boxB.getCenter().sub(boxA.getCenter());
+        Vector3 centerDelta = boxB.getCenter().copy().sub(boxA.getCenter());
         if (bestAxis.dotProduct(centerDelta) < 0) {
             bestAxis = bestAxis.scale(-1.0);
         }

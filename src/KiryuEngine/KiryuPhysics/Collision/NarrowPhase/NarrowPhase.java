@@ -102,21 +102,14 @@ public class NarrowPhase {
             return false;
         }
 
-        System.out.println("1) BOX A : " + colliderA.getRigidBody().getPosition() + " " + colliderB.getRigidBody().getPosition());
-
         // Box3D vs Box3D
         if (colliderA instanceof BoxCollider3D boxA
             && colliderB instanceof BoxCollider3D boxB) {
 
             collisions = SAT.intersectsGenerateData(boxA,boxB);
 
-            System.out.println("2) BOX A : " + colliderA.getRigidBody().getPosition() + " " + colliderB.getRigidBody().getPosition());
-
             pair.setCollisionData(collisions);
         }
-
-        System.out.println("FIN) BOX A : " + colliderA.getRigidBody().getPosition() + " " + colliderB.getRigidBody().getPosition());
-
 
         return collisions != null;
     }

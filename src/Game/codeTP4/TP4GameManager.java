@@ -136,9 +136,9 @@ public class TP4GameManager {
 
     public void update(float deltaTime) {
 
-        System.out.println("av : " + projectiles[0].getRigidBody().getPosition());
+
         world.updatePhysics(deltaTime);
-        System.out.println("ap : " + projectiles[0].getRigidBody().getPosition());
+
         //updateCollisionDetection();
 
         //Un Projectile est lancé
