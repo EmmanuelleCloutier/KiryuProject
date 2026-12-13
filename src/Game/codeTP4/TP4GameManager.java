@@ -3,11 +3,15 @@ package Game.codeTP4;
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 
+import KiryuEngine.KiryuPhysics.Collision.BroadPhase.OctreeNode;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
+import KiryuEngine.KiryuRendering.ThreeDimentional.OctreeSpheresGenerator;
+import KiryuEngine.KiryuRendering.utils.ColoredSphere;
 import processing.core.PApplet;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +42,9 @@ public class TP4GameManager {
     private final List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
+    // Récupérateur de cercles pour le tracé de l'octree
+    private final OctreeSpheresGenerator octreeSpheres = new OctreeSpheresGenerator();
+
     //pas besoin de ca, c'est dans le world
     //collision
 //    private BroadPhase broadPhase;
@@ -58,6 +65,9 @@ public class TP4GameManager {
 
         world.setBroadPhaseEnabled(true);
         world.setNarrowPhaseEnabled(true);
+
+        octreeSpheres.setColors(Color.BLUE, Color.RED, OctreeNode.MAX_DEPTH);
+
 
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
@@ -111,12 +121,12 @@ public class TP4GameManager {
         projectilesType[6] = Projectile3DTypeTP4.CHOCOLAT;
 
         for (int i = 0; i < projectiles.length; i++)
-        projectiles[i] = new Projectile3DTP4(
+            projectiles[i] = new Projectile3DTP4(
                 this.projectileOrigin,
                 new Quaternion(),
                 projectilesType[i],
                 meshs[i]
-        );
+            );
 
     }
 
@@ -148,6 +158,20 @@ public class TP4GameManager {
 
             else if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos())) {
                 this.meshThrow = false;
+            }
+
+            List<ColoredSphere> octreeColoredSpheres = octreeSpheres.getOctreeColoredSpheres(world.getBroadPhase().getOctree());
+            for (ColoredSphere sphere : octreeColoredSpheres) {
+                IO.println(sphere);
+                sketch.pushMatrix();
+                sketch.translate(
+                        (float) sphere.getCenter().x,
+                        (float) sphere.getCenter().y,
+                        (float) sphere.getCenter().z
+                );
+                sketch.fill(sphere.getColor().getRGB());
+                sketch.sphere((float) sphere.getRadius());
+                sketch.popMatrix();
             }
 
         }
