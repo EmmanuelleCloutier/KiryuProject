@@ -5,6 +5,7 @@ import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
 import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
 import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.Plane;
 import KiryuEngine.KiryuPhysics.RigidBody;
+import KiryuEngine.KiryuPhysics.World;
 import processing.core.PApplet;
 
 public class TerrainTP4 {
@@ -14,18 +15,31 @@ public class TerrainTP4 {
     float width;
     float height = 20;
 
-    Plane sol;
+    //Plane sol;
+    RigidBody sol;
     Plane [] mur = new Plane[4];
 
 
-    public TerrainTP4(float y, float width, float depth) {
+    public TerrainTP4(float y, float width, float depth, World world) {
         this.y = y;
         this.width = width;
         this.depth = depth;
 
+        /*
         this.sol = new Plane(
                 new Vector3(width/2, this.y, 0),
                 new Vector3(0,-1,0));
+        */
+        this.sol = new RigidBody(
+                1,
+                new Vector3(width/2, this.y, 0),
+                Vector3.ZERO_VECTOR.copy(),
+                new BoxCollider3D(width,  height, depth)
+        );
+        sol.isStatic(true);
+        sol.isAffectedByGravity(false);
+        world.addRigidBody(sol);
+
 
         this.mur[0] = new Plane(
         new Vector3(0, this.y, 0),
@@ -54,7 +68,8 @@ public class TerrainTP4 {
 
         sketch.stroke(255);
 
-        sketch.translate(width/2, this.y, 0);
+        sketch.translate((float)sol.getPosition().x, (float)sol.getPosition().y, (float)sol.getPosition().z);
+        //sketch.translate(width/2, this.y, 0);
         sketch.fill(0,100,0);
         sketch.box(width, height, depth);
 
@@ -72,9 +87,10 @@ public class TerrainTP4 {
 
     }
 
+    /*
     public Plane getSol() {
         return sol;
-    }
+    }*/
 
     /**
      * Retourne le premier plan du terrain avec lequel la box intersect
@@ -88,11 +104,12 @@ public class TerrainTP4 {
             }
         }
 
+        /*
         if (np.intersects(boxCollider, sol)) {
             //System.out.println("sol");
             return sol;
         }
-
+        */
         return null;
     }
 }

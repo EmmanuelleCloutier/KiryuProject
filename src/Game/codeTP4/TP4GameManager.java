@@ -54,17 +54,19 @@ public class TP4GameManager {
 
         this.sketch = sketch;
 
-        this.terrain = new TerrainTP4(
-            sketch.height*0.95f,
-                this.sketch.width,
-                1000
-        );
-
         world = new World();
         world.isGravityAllowed(true);
 
         world.setBroadPhaseEnabled(true);
         world.setNarrowPhaseEnabled(true);
+
+
+        this.terrain = new TerrainTP4(
+            sketch.height*0.95f,
+                this.sketch.width,
+                1000, world
+        );
+
 
         octreeSpheres.setColors(Color.BLUE, Color.RED, OctreeNode.MAX_DEPTH);
 
@@ -134,7 +136,9 @@ public class TP4GameManager {
 
     public void update(float deltaTime) {
 
+        System.out.println("av : " + projectiles[0].getRigidBody().getPosition());
         world.updatePhysics(deltaTime);
+        System.out.println("ap : " + projectiles[0].getRigidBody().getPosition());
         //updateCollisionDetection();
 
         //Un Projectile est lancé
@@ -162,7 +166,7 @@ public class TP4GameManager {
 
             List<ColoredSphere> octreeColoredSpheres = octreeSpheres.getOctreeColoredSpheres(world.getBroadPhase().getOctree());
             for (ColoredSphere sphere : octreeColoredSpheres) {
-                IO.println(sphere);
+                //IO.println(sphere);
                 sketch.pushMatrix();
                 sketch.translate(
                         (float) sphere.getCenter().x,
@@ -183,6 +187,7 @@ public class TP4GameManager {
 
             }
         }
+
     }
 
     /**
@@ -358,7 +363,7 @@ public class TP4GameManager {
 
     private boolean isProjectileOutsideScreen() {
         Vector3 position = this.projectiles[currentProjectile-1].getPos();
-
+        System.out.println(((position.x < 0) || (position.x > sketch.width)) + " pos " + position.toString());
         return (position.x < 0) || (position.x > sketch.width);
     }
 }
