@@ -363,7 +363,7 @@ public class TP4GameManager {
 
     private boolean isProjectileOutsideScreen() {
         Vector3 position = this.projectiles[currentProjectile-1].getPos();
-        System.out.println(((position.x < 0) || (position.x > sketch.width)) + " pos " + position.toString());
+        //System.out.println(((position.x < 0) || (position.x > sketch.width)) + " pos " + position.toString());
         return (position.x < 0) || (position.x > sketch.width);
     }
 }

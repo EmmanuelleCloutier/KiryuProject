@@ -61,7 +61,6 @@ public class CollisionResolver {
 
     double penetration = minimumDistance - distance;
 
-
     if (penetration <= slop) {
       return;
     }
