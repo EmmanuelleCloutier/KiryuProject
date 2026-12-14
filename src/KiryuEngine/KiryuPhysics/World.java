@@ -498,7 +498,7 @@ public class World {
 
     resolvePenetration(bodyA, bodyB, contact, inverseMassSum);
 
-    resolveContactImpulse(bodyA, bodyB, contact, inverseMassSum);
+    //resolveContactImpulse(bodyA, bodyB, contact, inverseMassSum);
 
     frictionGenerator.applyForce(bodyA,bodyB,contact);
 

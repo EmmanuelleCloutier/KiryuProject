@@ -126,6 +126,10 @@ public class TP4GameManager {
 
         world.updatePhysics(deltaTime);
 
+        //for (int i = 0; i < projectiles.length; i++) {
+        //    projectiles[i].updateProjectile();
+        //}
+
         //Un Projectile est lancé
         if (this.meshThrow) {
 
@@ -201,7 +205,7 @@ public class TP4GameManager {
 
         sketch.camera(
             sketch.width/2f,
-                sketch.height/2f,
+                sketch.mouseY,//sketch.height/2f,
             1000,
             sketch.width/2f,
             sketch.height/2f,

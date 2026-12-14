@@ -130,7 +130,7 @@ public class TerrainTP4 {
                 1,
                 new Vector3(width/2, sketchHeight/2, -depth/2),
                 Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width,  sketchHeight, height), 1, 2);
+                new BoxCollider3D(width,  sketchHeight, height), -1, 2);
 
         mur_face.isStatic(true);
         mur_face.isAffectedByGravity(false);
@@ -141,7 +141,7 @@ public class TerrainTP4 {
                 1,
                 new Vector3(width/2, sketchHeight/2, depth/2),
                 Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width,  sketchHeight, height), -1, 2);
+                new BoxCollider3D(width,  sketchHeight, height), 1, 2);
 
         mur_derriere.isStatic(true);
         mur_derriere.isAffectedByGravity(false);
