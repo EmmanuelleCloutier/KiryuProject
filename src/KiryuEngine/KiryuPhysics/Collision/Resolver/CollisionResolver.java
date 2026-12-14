@@ -10,8 +10,8 @@ import java.util.Set;
 
 public class CollisionResolver {
 
-  private static final double slop = 0.01;
-  private static final double percent = 0.1;
+  private static final double slop = 0.005;
+  private static final double percent = 1;
 
   private static final double restitution = 0.0;
 
@@ -26,11 +26,10 @@ public class CollisionResolver {
 
     double inverseMassSum = bodyA.getInverseMass() + bodyB.getInverseMass();
 
-    if (inverseMassSum <= 0.0) {
+    if (inverseMassSum <= 1e-08) {
       return;
     }
 
-    //TEMP
     CollisionData data = collisionPair.getCollisionData();
 
 
@@ -50,54 +49,26 @@ public class CollisionResolver {
       double inverseMassSum
   ){
 
-
     double penetration = collisionData.getPenetration();
-    /*
-    Vector3 difference = new Vector3(bodyB.getPosition())
-        .sub(bodyA.getPosition());
-
-    double distance = difference.getLength();
-
-    double minimumDistance =
-        bodyA.getCollider().getSize()
-            + bodyB.getCollider().getSize();
-
-    double penetration = minimumDistance - distance;
-    */
 
     if (penetration <= slop) {
       return;
     }
 
     double correctionMagnitude =
-        Math.max(penetration - slop, 0.0)  / inverseMassSum * percent;
+        (Math.max(penetration - slop, 0.0)  / inverseMassSum) * percent;
 
     Vector3 correction = new Vector3(collisionData.getNormal())
         .scale(correctionMagnitude);
 
 
+    //correction.mul(new Vector3(1,1,1));
 
-    // Correct body A.
-    if (!bodyA.isStatic()) {
-      bodyA.setPosition(
-          new Vector3(bodyA.getPosition())
-              .add(new Vector3(correction).scale(bodyA.getMass()))
-      );
-    }
-
-    // Correct body B.
-    if (!bodyB.isStatic()) {
-      bodyB.setPosition(
-          new Vector3(bodyB.getPosition())
-              .sub(new Vector3(correction).scale(bodyB.getMass()))
-      );
-    }
-
-    /*
     if (!bodyA.isStatic()) {
       bodyA.setPosition(
               new Vector3(bodyA.getPosition())
-                      .sub(new Vector3(correction).scale(bodyA.getInverseMass()))
+                      .sub(new Vector3(correction)
+                          .scale(bodyA.getInverseMass()))
       );
     }
 
@@ -105,10 +76,11 @@ public class CollisionResolver {
      if (!bodyB.isStatic()) {
        bodyB.setPosition(
                new Vector3(bodyB.getPosition())
-                       .add(new Vector3(correction).scale(bodyB.getInverseMass()))
+                       .add(new Vector3(correction)
+                           .scale(bodyB.getInverseMass()))
        );
      }
-     */
+
 
   }
 
@@ -119,6 +91,9 @@ public class CollisionResolver {
       double inverseMassSum
   ){
     Vector3 normal = collisionData.getNormal();
+
+    //normal.mul(new Vector3(1,-1,1));
+
 
     Vector3 radiusA = new Vector3(collisionData.getContactPoint())
         .sub(bodyA.getCenterOfMassWorld());

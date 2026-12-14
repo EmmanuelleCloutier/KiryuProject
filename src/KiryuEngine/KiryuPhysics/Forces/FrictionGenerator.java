@@ -176,6 +176,8 @@ public class FrictionGenerator implements ForceGenerator {
 
         Vector3 normal = collisionData.getNormal();
 
+        //normal.mul(new Vector3(1,-1,1));
+
         Vector3 radiusA = new Vector3(collisionData.getContactPoint())
             .sub(bodyA.getCenterOfMassWorld());
 
