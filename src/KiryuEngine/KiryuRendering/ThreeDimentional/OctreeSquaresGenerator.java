@@ -36,14 +36,13 @@ public class OctreeSquaresGenerator {
         else if (leafNode + 1 == nbLeafNodes)
             return endColor;
 
-        double ratio = ((double) leafNode) / nbLeafNodes - 1;
+        double ratio = ((double) leafNode) / (nbLeafNodes - 1);
+        int red = (int) (startColor.getRed() + (endColor.getRed() - startColor.getRed()) * ratio);
+        int green = (int) (startColor.getGreen() + (endColor.getGreen() - startColor.getGreen()) * ratio);
+        int blue = (int) (startColor.getBlue() + (endColor.getBlue() - startColor.getBlue()) * ratio);
+        int alpha = (int) (startColor.getAlpha() + (endColor.getAlpha() - startColor.getAlpha()) * ratio);
 
-        return new Color(
-                (int) (startColor.getRed() + (endColor.getRed() - startColor.getRed()) * ratio),
-                (int) (startColor.getGreen() + (endColor.getGreen() - startColor.getGreen()) * ratio),
-                (int) (startColor.getBlue() + (endColor.getBlue() - startColor.getBlue()) * ratio),
-                (int) (startColor.getAlpha() + (endColor.getAlpha() - startColor.getAlpha()) * ratio)
-        );
+        return new Color(red, green, blue, alpha);
     }
 
     /**
