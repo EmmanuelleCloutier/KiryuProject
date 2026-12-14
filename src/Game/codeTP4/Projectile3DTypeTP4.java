@@ -41,7 +41,7 @@ public enum Projectile3DTypeTP4 {
         public static Vector3 DEFAULT_FRUIT_COLLIDER_DIM = new Vector3(75,75,75);
         public static Matrix3 DEFAULT_FRUIT_INERTIAMATRIX = InertiaTensor.getSphereInertiaTensor(37.5, DEFAULT_FRUIT_MASS);
 
-        public static double DEFAULT_CONSERVE_MASS = 8;
+        public static double DEFAULT_CONSERVE_MASS = 3;
         public static Collider DEFAULT_CONSERVE_COLLIDER = new BoxCollider3D(75, 87.5, 75);
         public static Vector3 DEFAULT_CONSERVE_COLLIDER_DIM = new Vector3(75,87.5,75);
         public static Matrix3 DEFAULT_CONSERVE_INERTIAMATRIX = InertiaTensor.getCylinderInertiaTensor(37.5, 87.5,DEFAULT_CONSERVE_MASS);

@@ -29,7 +29,8 @@ public class TerrainTP4 {
 
     private class Mur extends RigidBody {
 
-        float restitution = 0.7f;
+        float restitution = 0.5f;
+        float rotation_restitution = 0.7f;
         int sens = 1;
         int axe = 0; //0 pour y, 1 pour x, 2 pour z
 
@@ -46,8 +47,13 @@ public class TerrainTP4 {
 
             switch (axe) {
                 case 0: {
+
                     if (sens*other.getLinearVelocity().y > 0) {
-                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y*restitution, other.getLinearVelocity().z));
+                        if (sens > 1) {
+                            other.setLinearVelocity(new Vector3(other.getLinearVelocity().x * (restitution / 2), -other.getLinearVelocity().y * restitution, other.getLinearVelocity().z * (restitution / 2)));
+                        } else {
+                            other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y * restitution, other.getLinearVelocity().z));
+                        }
                     }
                     break;
                 }
@@ -66,6 +72,7 @@ public class TerrainTP4 {
 
 
             }
+            other.setAngularVelocity(new Vector3(other.getAngularVelocity().x*rotation_restitution, other.getAngularVelocity().y*rotation_restitution, other.getAngularVelocity().z*rotation_restitution));
 
 
         }
@@ -130,7 +137,7 @@ public class TerrainTP4 {
                 1,
                 new Vector3(width/2, sketchHeight/2, -depth/2),
                 Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width,  sketchHeight, height), 1, 2);
+                new BoxCollider3D(width,  sketchHeight, height), -1, 2);
 
         mur_face.isStatic(true);
         mur_face.isAffectedByGravity(false);
@@ -141,7 +148,7 @@ public class TerrainTP4 {
                 1,
                 new Vector3(width/2, sketchHeight/2, depth/2),
                 Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width,  sketchHeight, height), -1, 2);
+                new BoxCollider3D(width,  sketchHeight, height), 1, 2);
 
         mur_derriere.isStatic(true);
         mur_derriere.isAffectedByGravity(false);

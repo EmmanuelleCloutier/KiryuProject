@@ -1,12 +1,16 @@
 package Game.codeTP4;
 
+import KiryuEngine.KiryuMath.Matrix3;
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import KiryuEngine.KiryuPhysics.Collision.Collider;
+import KiryuEngine.KiryuPhysics.Collision.Contact;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
+import org.jetbrains.annotations.NotNull;
 
 public class Projectile3DTP4 {
 
@@ -16,6 +20,33 @@ public class Projectile3DTP4 {
 
     private Projectile3DTypeTP4 proj_type;
 
+
+    private class ProjBody extends RigidBody {
+
+
+        public ProjBody(double mass, @NotNull Vector3 position, @NotNull Vector3 linearVelocity, @NotNull Collider collider, @NotNull Matrix3 inertiaTensor, @NotNull Quaternion qRotation) {
+            super(mass, position, linearVelocity, collider, inertiaTensor, qRotation);
+        }
+
+        @Override
+        public void onCollision(RigidBody other) {
+
+            super.onCollision(other);
+            if (!other.isStatic()) {
+                Vector3 normal =  new Vector3(other.getPosition()).sub(this.getPosition()).normalize();
+
+                //Calcul de la magnitude
+                double MassInverseSum = this.getInverseMass() + other.getInverseMass();
+                Vector3 Vrel = this.getLinearVelocity().copy().sub(other.getLinearVelocity());
+
+                double ImpulseStrenght = Vrel.dotProduct(normal) / MassInverseSum;
+
+                this.addImpulse(normal.copy().reverse(), ImpulseStrenght);
+                this.addTorque(new Contact(this.getCollider(), other.getCollider()).getContactPoint(), normal.copy().scale(ImpulseStrenght).scale(0.02));
+            }
+        }
+    }
+
     public Projectile3DTP4(
         Vector3 pos,
         Quaternion rotation,
@@ -23,7 +54,7 @@ public class Projectile3DTP4 {
         Mesh mesh
     ) {
 
-        this.rigidBody = new RigidBody(ptype.mass,
+        this.rigidBody = new ProjBody(ptype.mass,
                 pos,
                 Vector3.ZERO_VECTOR.copy(),
                 new BoxCollider3D(ptype.colliderDim.x, ptype.colliderDim.y, ptype.colliderDim.z),

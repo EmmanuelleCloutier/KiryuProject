@@ -201,7 +201,7 @@ public class TP4GameManager {
 
         sketch.camera(
             sketch.width/2f,
-                sketch.height/2f,
+                sketch.mouseY,//sketch.height/2f,
             1000,
             sketch.width/2f,
             sketch.height/2f,
