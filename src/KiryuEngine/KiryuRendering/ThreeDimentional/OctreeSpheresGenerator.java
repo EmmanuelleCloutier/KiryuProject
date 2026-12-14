@@ -27,7 +27,8 @@ public class OctreeSpheresGenerator {
             Color color = new Color(
                     (int) (startColor.getRed() + (endColor.getRed() - startColor.getRed()) * ratio),
                     (int) (startColor.getGreen() + (endColor.getGreen() - startColor.getGreen()) * ratio),
-                    (int) (startColor.getBlue() + (endColor.getBlue() - startColor.getBlue()) * ratio)
+                    (int) (startColor.getBlue() + (endColor.getBlue() - startColor.getBlue()) * ratio),
+                    (int) (startColor.getAlpha() + (endColor.getAlpha() - startColor.getAlpha()) * ratio)
             );
             colors.add(color);
         }
@@ -36,8 +37,8 @@ public class OctreeSpheresGenerator {
 
     /**
      * Renvoie tous les cercles de l'octree.
-     * @param octree Octree
-     * @return
+     * @param octree Octree.
+     * @return Liste des sphères à dessiner, avec position, taille et couleur.
      */
     public List<ColoredSphere> getOctreeColoredSpheres(Octree octree) {
         List<ColoredSphere> spheres = new ArrayList<>();
