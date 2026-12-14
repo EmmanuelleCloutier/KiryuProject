@@ -3,7 +3,6 @@ package Game.codeTP4;
 import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 
-import KiryuEngine.KiryuPhysics.Collision.BroadPhase.OctreeNode;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
@@ -15,7 +14,6 @@ import processing.core.PConstants;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-
 
 
 public class TP4GameManager {
@@ -44,9 +42,9 @@ public class TP4GameManager {
     private int compteur = 0;
 
     // Récupérateur de carrés pour le tracé de l'octree
-    private final OctreeSquaresGenerator octreeSquares = new OctreeSquaresGenerator();
-    private final Color DEEPEST_COLOR = new Color(0, 0, 255, 32);
-    private final Color SHALLOWEST_COLOR = new Color(255, 0, 0, 32);
+    private final Color COLOR_1 = new Color(0, 0, 255, 32);
+    private final Color COLOR_2 = new Color(255, 0, 0, 32);
+    private final OctreeSquaresGenerator octreeSquares = new OctreeSquaresGenerator(COLOR_1, COLOR_2);
 
     public TP4GameManager(PApplet sketch) {
 
@@ -64,8 +62,6 @@ public class TP4GameManager {
                 this.sketch.width,
                 1000, world
         );
-
-        octreeSquares.setColors(SHALLOWEST_COLOR, DEEPEST_COLOR, OctreeNode.MAX_DEPTH);
 
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
@@ -223,15 +219,16 @@ public class TP4GameManager {
             for (Vector3 v : projectileTrace) {
                 sketch.pushMatrix();
                 sketch.translate((float) v.x, (float) v.y, (float) v.z);
+                sketch.fill(255);
                 sketch.sphere(2);
                 sketch.popMatrix();
             }
         }
 
         // Représenter l'octree
-        List<ColoredSquare> octreeColoredSquares = octreeSquares.getOctreeColoredSquares(world.getBroadPhase().getOctree());
+        List<ColoredSquare> octreeColoredSquares = octreeSquares.getOctreeColoredSquaresOnXY(world.getBroadPhase().getOctree(), -1000);
         for (ColoredSquare square : octreeColoredSquares) {
-            float size = (float) square.getSize()*2;
+            float size = (float) square.getSize();
             sketch.pushMatrix();
             sketch.translate(
                     (float) square.getPosition().x,
@@ -247,8 +244,6 @@ public class TP4GameManager {
 
         //draw the ui
         this.drawUI();
-
-
     }
 
     public void drawUI() {
@@ -266,9 +261,9 @@ public class TP4GameManager {
 
         //Tracer la visée
         if (this.startShootPosition != null) {
+            sketch.stroke(255);
             sketch.line((float)this.startShootPosition.x, (float)this.startShootPosition.y, sketch.mouseX, sketch.mouseY);
         }
-
 
         sketch.hint(sketch.ENABLE_DEPTH_TEST);
     }
