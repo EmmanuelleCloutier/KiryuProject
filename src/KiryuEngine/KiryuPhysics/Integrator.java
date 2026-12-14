@@ -82,6 +82,7 @@ public class Integrator {
       Vector3 av = rigidBody.getAngularVelocity().add(angularAcceleration.scale(deltaTime));
       rigidBody.setAngularVelocity(av);
 
+
       //Mise à jour du Quaternion décrivant la rotation
 
 

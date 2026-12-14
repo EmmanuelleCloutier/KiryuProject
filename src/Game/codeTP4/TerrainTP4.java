@@ -1,12 +1,18 @@
 package Game.codeTP4;
 
+import KiryuEngine.KiryuMath.Matrix3;
+import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
+import KiryuEngine.KiryuPhysics.Collision.Collider;
 import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.NarrowPhase;
 import KiryuEngine.KiryuPhysics.Collision.NarrowPhase.Plane;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.World;
+import org.jetbrains.annotations.NotNull;
 import processing.core.PApplet;
+
+
 
 public class TerrainTP4 {
 
@@ -20,6 +26,28 @@ public class TerrainTP4 {
     Plane [] mur = new Plane[4];
 
 
+    public class Sol extends RigidBody {
+
+        public Sol(double mass, @NotNull Vector3 position, @NotNull Vector3 linearVelocity, @NotNull Collider collider, @NotNull Matrix3 inertiaTensor, @NotNull Quaternion qRotation) {
+            super(mass, position, linearVelocity, collider, inertiaTensor, qRotation);
+        }
+
+        public Sol(double mass, @NotNull Vector3 position, @NotNull Vector3 linearVelocity, @NotNull Collider collider) {
+            super(mass, position, linearVelocity, collider);
+        }
+
+        public Sol(double mass, Collider collider) {
+            super(mass, collider);
+        }
+
+        @Override
+        public void onCollision(RigidBody other) {
+            System.out.println("OOOOOKKKKK");
+        }
+
+
+    }
+
     public TerrainTP4(float y, float width, float depth, World world) {
         this.y = y;
         this.width = width;
@@ -30,12 +58,12 @@ public class TerrainTP4 {
                 new Vector3(width/2, this.y, 0),
                 new Vector3(0,-1,0));
         */
-        this.sol = new RigidBody(
+        this.sol = new Sol(
                 1,
                 new Vector3(width/2, this.y, 0),
                 Vector3.ZERO_VECTOR.copy(),
-                new BoxCollider3D(width,  height, depth)
-        );
+                new BoxCollider3D(width,  height, depth));
+
         sol.isStatic(true);
         sol.isAffectedByGravity(false);
         world.addRigidBody(sol);
