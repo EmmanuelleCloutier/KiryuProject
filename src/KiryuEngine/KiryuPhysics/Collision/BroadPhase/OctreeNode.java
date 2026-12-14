@@ -7,8 +7,8 @@ import java.util.List;
 
 public class OctreeNode {
 
-    private static final int MAX_OBJECTS = 2;
-    private static final int MAX_DEPTH = 6;
+    public static final int MAX_OBJECTS = 2;
+    public static final int MAX_DEPTH = 6;
 
     private final Vector3 center;
     private final double halfSize;

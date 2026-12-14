@@ -11,7 +11,7 @@ import java.util.Set;
 public class CollisionResolver {
 
   private static final double slop = 0.01;
-  private static final double percent = 0.2;
+  private static final double percent = 0.1;
 
   private static final double restitution = 0.0;
 
@@ -22,7 +22,7 @@ public class CollisionResolver {
 
   private static void resolveContact(CollisionPair collisionPair){
     RigidBody bodyA = collisionPair.getFirst().getCollider().getRigidBody();
-    RigidBody bodyB = collisionPair.getFirst().getCollider().getRigidBody();
+    RigidBody bodyB = collisionPair.getSecond().getCollider().getRigidBody();
 
     double inverseMassSum = bodyA.getInverseMass() + bodyB.getInverseMass();
 
@@ -49,18 +49,21 @@ public class CollisionResolver {
       CollisionData collisionData,
       double inverseMassSum
   ){
+
+
+    double penetration = collisionData.getPenetration();
+    /*
     Vector3 difference = new Vector3(bodyB.getPosition())
         .sub(bodyA.getPosition());
 
     double distance = difference.getLength();
-
 
     double minimumDistance =
         bodyA.getCollider().getSize()
             + bodyB.getCollider().getSize();
 
     double penetration = minimumDistance - distance;
-
+    */
 
     if (penetration <= slop) {
       return;
@@ -72,11 +75,13 @@ public class CollisionResolver {
     Vector3 correction = new Vector3(collisionData.getNormal())
         .scale(correctionMagnitude);
 
+
+
     // Correct body A.
     if (!bodyA.isStatic()) {
       bodyA.setPosition(
           new Vector3(bodyA.getPosition())
-              .sub(new Vector3(correction).scale(bodyA.getInverseMass()))
+              .add(new Vector3(correction).scale(bodyA.getMass()))
       );
     }
 
@@ -84,9 +89,26 @@ public class CollisionResolver {
     if (!bodyB.isStatic()) {
       bodyB.setPosition(
           new Vector3(bodyB.getPosition())
-              .add(new Vector3(correction).scale(bodyB.getInverseMass()))
+              .sub(new Vector3(correction).scale(bodyB.getMass()))
       );
     }
+
+    /*
+    if (!bodyA.isStatic()) {
+      bodyA.setPosition(
+              new Vector3(bodyA.getPosition())
+                      .sub(new Vector3(correction).scale(bodyA.getInverseMass()))
+      );
+    }
+
+     // Correct body B.
+     if (!bodyB.isStatic()) {
+       bodyB.setPosition(
+               new Vector3(bodyB.getPosition())
+                       .add(new Vector3(correction).scale(bodyB.getInverseMass()))
+       );
+     }
+     */
 
   }
 

@@ -52,8 +52,8 @@ public enum Projectile3DTypeTP4 {
         public static Matrix3 DEFAULT_COCHONET_INERTIAMATRIX = InertiaTensor.getSphereInertiaTensor(25, DEFAULT_COCHONET_MASS);
 
         public static double DEFAULT_CHOCOLAT_MASS = 5;
-        public static Collider DEFAULT_CHOCOLAT_COLLIDER = new BoxCollider3D(100, 400, 12.5);
-        public static Vector3 DEFAULT_CHOCOLAT_COLLIDER_DIM = new Vector3(100,400,12.5);
+        public static Collider DEFAULT_CHOCOLAT_COLLIDER = new BoxCollider3D(100, 25, 12.5);
+        public static Vector3 DEFAULT_CHOCOLAT_COLLIDER_DIM = new Vector3(100,25,12.5);
         public static Matrix3 DEFAULT_CHOCOLAT_INERTIAMATRIX = InertiaTensor.getParallelepipedeInertiaTensor(25, 100, DEFAULT_CHOCOLAT_MASS);
 
 
