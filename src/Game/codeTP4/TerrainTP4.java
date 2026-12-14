@@ -44,29 +44,29 @@ public class TerrainTP4 {
         public void onCollision(RigidBody other) {
             //System.out.println("OOOOOKKKKK " + sens);
 
-            switch (axe) {
-                case 0: {
-                    if (sens*other.getLinearVelocity().y > 0) {
-                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y*restitution, other.getLinearVelocity().z));
-                    }
-                    break;
-                }
-                case 1: {
-                    if (sens*other.getLinearVelocity().x > 0) {
-                        other.setLinearVelocity(new Vector3(-other.getLinearVelocity().x*restitution, other.getLinearVelocity().y, other.getLinearVelocity().z));
-                    }
-                    break;
-                }
-                case 2: {
-                    if (sens*other.getLinearVelocity().z > 0) {
-                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, other.getLinearVelocity().y, -other.getLinearVelocity().z*restitution));
-                    }
-                    break;
-                }
-
-
-            }
-
+//            switch (axe) {
+//                case 0: {
+//                    if (sens*other.getLinearVelocity().y > 0) {
+//                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y*restitution, other.getLinearVelocity().z));
+//                    }
+//                    break;
+//                }
+//                case 1: {
+//                    if (sens*other.getLinearVelocity().x > 0) {
+//                        other.setLinearVelocity(new Vector3(-other.getLinearVelocity().x*restitution, other.getLinearVelocity().y, other.getLinearVelocity().z));
+//                    }
+//                    break;
+//                }
+//                case 2: {
+//                    if (sens*other.getLinearVelocity().z > 0) {
+//                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, other.getLinearVelocity().y, -other.getLinearVelocity().z*restitution));
+//                    }
+//                    break;
+//                }
+//
+//
+//            }
+//
 
         }
 

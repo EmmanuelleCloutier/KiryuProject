@@ -56,7 +56,7 @@ public class OctreeSquaresGenerator {
         nodes.add(octree.getRoot());
 
         while (!nodes.isEmpty()) {
-            OctreeNode node = nodes.removeFirst();
+            OctreeNode node = nodes.remove(0);
 
             // Si le nœud a des enfants, on regarde ses enfants
             // Sinon, on l'ajoute à la liste des carrés à dessiner
@@ -110,7 +110,7 @@ public class OctreeSquaresGenerator {
         List<Vector3> coords = new ArrayList<>();
 
         while (!squares.isEmpty()) {
-            ColoredSquare square = squares.removeFirst();
+            ColoredSquare square = squares.remove(0);
             Vector3 squareCoords = new Vector3(
                     square.getPosition().x,
                     square.getPosition().y,

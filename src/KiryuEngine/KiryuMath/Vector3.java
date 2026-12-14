@@ -151,8 +151,8 @@ public class Vector3 {
 
         double lenSq = getLengthSquared();
 
-        if (lenSq == 0.0f) {
-            return this;
+        if (lenSq <= epsilon) {
+            return Vector3.ZERO_VECTOR.copy();
         }
 
         double invLen = 1.0f / Math.sqrt(lenSq);
@@ -171,7 +171,7 @@ public class Vector3 {
 
         double lenSq = vector.getLengthSquared();
 
-        if (lenSq == 0.0f) {
+        if (lenSq <= epsilon) {
             return Vector3.ZERO_VECTOR.copy();
         }
 
