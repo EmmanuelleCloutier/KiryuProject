@@ -7,8 +7,8 @@ import KiryuEngine.KiryuPhysics.Collision.BroadPhase.OctreeNode;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
 import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
-import KiryuEngine.KiryuRendering.ThreeDimentional.OctreeSpheresGenerator;
-import KiryuEngine.KiryuRendering.utils.ColoredSphere;
+import KiryuEngine.KiryuRendering.ThreeDimentional.OctreeSquaresGenerator;
+import KiryuEngine.KiryuRendering.utils.ColoredSquare;
 import processing.core.PApplet;
 import processing.core.PConstants;
 
@@ -43,8 +43,8 @@ public class TP4GameManager {
     private final List<Vector3> projectileTrace = new ArrayList<>();
     private int compteur = 0;
 
-    // Récupérateur de cercles pour le tracé de l'octree
-    private final OctreeSpheresGenerator octreeSpheres = new OctreeSpheresGenerator();
+    // Récupérateur de carrés pour le tracé de l'octree
+    private final OctreeSquaresGenerator octreeSquares = new OctreeSquaresGenerator();
     private final Color DEEPEST_COLOR = new Color(0, 0, 255, 32);
     private final Color SHALLOWEST_COLOR = new Color(255, 0, 0, 32);
 
@@ -65,7 +65,7 @@ public class TP4GameManager {
                 1000, world
         );
 
-        octreeSpheres.setColors(SHALLOWEST_COLOR, DEEPEST_COLOR, OctreeNode.MAX_DEPTH);
+        octreeSquares.setColors(SHALLOWEST_COLOR, DEEPEST_COLOR, OctreeNode.MAX_DEPTH);
 
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
@@ -229,17 +229,18 @@ public class TP4GameManager {
         }
 
         // Représenter l'octree
-        List<ColoredSphere> octreeColoredSpheres = octreeSpheres.getOctreeColoredSpheres(world.getBroadPhase().getOctree());
-        for (ColoredSphere sphere : octreeColoredSpheres) {
-            float diameter = (float) sphere.getRadius()*2;
+        List<ColoredSquare> octreeColoredSquares = octreeSquares.getOctreeColoredSquares(world.getBroadPhase().getOctree());
+        for (ColoredSquare square : octreeColoredSquares) {
+            float size = (float) square.getSize()*2;
             sketch.pushMatrix();
             sketch.translate(
-                    (float) sphere.getCenter().x,
-                    (float) sphere.getCenter().y,
-                    (float) sphere.getCenter().z
+                    (float) square.getPosition().x,
+                    (float) square.getPosition().y,
+                    (float) square.getPosition().z
             );
-            sketch.fill(sphere.getColor().getRGB());
-            sketch.ellipse(0, 0, diameter, diameter);
+            sketch.fill(square.getColor().getRGB());
+            sketch.rectMode(PConstants.CENTER);
+            sketch.rect(0, 0, size, size);
             sketch.popMatrix();
         }
 

@@ -2,14 +2,14 @@ package KiryuEngine.KiryuRendering.ThreeDimentional;
 
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.Octree;
 import KiryuEngine.KiryuPhysics.Collision.BroadPhase.OctreeNode;
-import KiryuEngine.KiryuRendering.utils.ColoredSphere;
+import KiryuEngine.KiryuRendering.utils.ColoredSquare;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public class OctreeSpheresGenerator {
+public class OctreeSquaresGenerator {
     private final List<Color> colors = new ArrayList<>();
 
     /**
@@ -36,27 +36,27 @@ public class OctreeSpheresGenerator {
     }
 
     /**
-     * Renvoie tous les cercles de l'octree.
+     * Renvoie tous les carrés de l'octree.
      * @param octree Octree.
-     * @return Liste des sphères à dessiner, avec position, taille et couleur.
+     * @return Liste des carrés à dessiner, avec position, taille et couleur.
      */
-    public List<ColoredSphere> getOctreeColoredSpheres(Octree octree) {
-        List<ColoredSphere> spheres = new ArrayList<>();
+    public List<ColoredSquare> getOctreeColoredSquares(Octree octree) {
+        List<ColoredSquare> squares = new ArrayList<>();
         List<OctreeNode> nodes = new ArrayList<>();
         nodes.add(octree.getRoot());
 
         while (!nodes.isEmpty()) {
             OctreeNode node = nodes.removeFirst();
-            ColoredSphere sphere = new ColoredSphere(
+            ColoredSquare square = new ColoredSquare(
                     node.getCenter(),
-                    node.getHalfSize(),
+                    node.getHalfSize() * 2,
                     colors.get(node.getDepth())
             );
-            spheres.add(sphere);
+            squares.add(square);
 
             if (!node.isLeaf())
                 nodes.addAll(Arrays.asList(node.getChildren()));
         }
-        return spheres;
+        return squares;
     }
 }
