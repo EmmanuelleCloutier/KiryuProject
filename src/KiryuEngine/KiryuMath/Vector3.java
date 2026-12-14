@@ -61,6 +61,16 @@ public class Vector3 {
         this.z = other.z;
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if (this == other)
+            return true;
+        if (!(other instanceof Vector3 vOther))
+            return false;
+
+        return this.equals(vOther);
+    }
+
     /**
      * Renvoie si les deux vecteurs ont les mêmes coordonnées.
      * @param other Second vecteur.
