@@ -51,11 +51,8 @@ public class World {
   private boolean useBroadPhase = false;
 
   //broad phase collision detection system
-  private final BroadPhase broadPhase =
-    new BroadPhase(
-        new Vector3(0, 0, 0),
-        2000
-    );
+  private final BroadPhase broadPhase;
+
 
   //potential collision pairs
   private Set<CollisionPair> potentialCollisions =
@@ -71,6 +68,19 @@ public class World {
   //confirmed collision pairs
   private Set<CollisionPair> confirmedCollisions =
       new HashSet<>();
+
+
+  public World(Vector3 broadPhasePos, float halfSize) {
+
+    this.broadPhase = new BroadPhase(broadPhasePos, halfSize);
+
+  }
+
+  public World() {
+    this(Vector3.ZERO_VECTOR.copy(), 2000);
+  }
+
+
   /*
   * GETTERS
   */

@@ -29,7 +29,7 @@ public class TerrainTP4 {
 
     private class Mur extends RigidBody {
 
-        float restitution = 0.9f;
+        float restitution = 0.7f;
         int sens = 1;
         int axe = 0; //0 pour y, 1 pour x, 2 pour z
 

@@ -42,15 +42,19 @@ public class TP4GameManager {
     private int compteur = 0;
 
     // Récupérateur de carrés pour le tracé de l'octree
-    private final Color COLOR_1 = new Color(0, 0, 255, 32);
-    private final Color COLOR_2 = new Color(255, 0, 0, 32);
+    private final Color COLOR_1 = new Color(0, 0, 255, 100);
+    private final Color COLOR_2 = new Color(255, 0, 0, 100);
     private final OctreeSquaresGenerator octreeSquares = new OctreeSquaresGenerator(COLOR_1, COLOR_2);
 
     public TP4GameManager(PApplet sketch) {
 
         this.sketch = sketch;
 
-        world = new World();
+        //IO.println(Math.max(sketch.width/2, sketch.height/2)+300);
+        world = new World(
+                new Vector3(sketch.width/2, sketch.height*0.3, 150),
+                Math.max(sketch.width/2, sketch.height/2)+1000
+        );
 
         world.isGravityAllowed(true);
 
