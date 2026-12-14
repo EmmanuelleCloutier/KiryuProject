@@ -36,11 +36,11 @@ public class RigidBody {
    * Friction coefficient used when a non-moving body
    * gets forces applied to it
    */
-  private double staticFrictionCoefficient = 0.5f;
+  private final double staticFrictionCoefficient = 2.0f;
   /**
    * Friction coefficient used on a moving body
    */
-  private double kineticFrictionCoefficient = 0.5f;
+  private final double kineticFrictionCoefficient = 2.0f;
   /**
    * determines whether the body is static(immovable) or not
    */

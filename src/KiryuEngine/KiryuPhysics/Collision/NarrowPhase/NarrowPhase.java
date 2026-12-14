@@ -68,7 +68,7 @@ public class NarrowPhase {
                 PlaneCollision.getContactPoint(vertex, plane);
 
             Vector3 normal =
-                plane.getNormal().reverse();
+                new Vector3(plane.getNormal().reverse());
 
             double penetration =
                 PlaneCollision.getPenetration(vertex, plane);

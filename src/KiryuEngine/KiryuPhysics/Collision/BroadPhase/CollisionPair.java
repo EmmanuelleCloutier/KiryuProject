@@ -11,12 +11,15 @@ public class CollisionPair {
 
     private CollisionData collisionData;
 
-    public CollisionPair(RigidBody first, RigidBody second) {
-        this.first = first;
-        this.second = second;
+    public CollisionPair(RigidBody a, RigidBody b) {
+        if (shouldSwap(a, b)) {
+            this.first = b;
+            this.second = a;
+        } else {
+            this.first = a;
+            this.second = b;
+        }
     }
-
-
 
     //getters
 
@@ -54,11 +57,10 @@ public class CollisionPair {
             || (first == other.second && second == other.first);
     }
 
-    //generates the same hash regardless of body order
-    @Override
-    public int hashCode() {
+    private static boolean shouldSwap(RigidBody a, RigidBody b) {
 
-        return System.identityHashCode(first)
-            ^ System.identityHashCode(second);
+        int idA = System.identityHashCode(a);
+        int idB = System.identityHashCode(b);
+        return idA > idB;
     }
 }

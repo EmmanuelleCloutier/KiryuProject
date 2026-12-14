@@ -48,13 +48,20 @@ public class BroadPhase {
                 RigidBody first = sphere.getRigidBody();
                 RigidBody second = other.getRigidBody();
 
-                //ignore collisions between static bodies
-                if (first.isStatic() && second.isStatic()) {
+                RigidBody bodyA = sphere.getRigidBody();
+                RigidBody bodyB = other.getRigidBody();
+
+                if (bodyA == bodyB) {
+                    continue;
+                }
+                if (bodyA.isStatic() && bodyB.isStatic()) {
                     continue;
                 }
 
-                CollisionPair pair = new CollisionPair(first,second);
-
+                CollisionPair pair = new CollisionPair(bodyA, bodyB);
+                if (!collisionPairs.add(pair)) {
+                    continue; // Already in set with canonical (first, second) order
+                }
 
                 Vector3 difference = new Vector3(second.getPosition())
                     .sub(first.getPosition());
@@ -63,11 +70,12 @@ public class BroadPhase {
                 Vector3 normal = new Vector3();
                 // Avoid an undefined collision normal.
                 if (distance < 1e-8) {
-                    normal.set(0,1,0);
+                    continue;
                 }
 
                 normal.set(difference);
-                normal.scale(1.0/distance);
+                normal.scale(1.0 / distance);
+
 
                 Vector3 contactPoint = new Vector3(
                     first.getPosition())
@@ -85,9 +93,6 @@ public class BroadPhase {
 
                 pair.setCollisionData(data);
 
-                
-                //add the pair without duplicates
-                collisionPairs.add(pair);
             }
         }
 
