@@ -53,6 +53,7 @@ public class TP4GameManager {
         this.sketch = sketch;
 
         world = new World();
+
         world.isGravityAllowed(true);
 
         world.setBroadPhaseEnabled(true);
@@ -62,7 +63,7 @@ public class TP4GameManager {
         this.terrain = new TerrainTP4(
             sketch.height*0.95f,
                 this.sketch.width,
-                1000, world
+                600, this.sketch.height, world
         );
 
         octreeSquares.setColors(SHALLOWEST_COLOR, DEEPEST_COLOR, OctreeNode.MAX_DEPTH);
@@ -135,6 +136,7 @@ public class TP4GameManager {
 
             ///A RETIRER QUAND ON AURA MIS 4 RIGIDBODY SUR CHAQUE MUR //TODO
             //On veut lancer le cochonet sur le terrain
+            /*
             if (isProjectileOutsideScreen()) {
                 currentProjectile -= 1;
                 projectiles[currentProjectile].reloadProjectile(
@@ -142,9 +144,9 @@ public class TP4GameManager {
                         projectileOrigin,
                         Quaternion.fromAxisAngle(Vector3.UP_VECTOR.copy(), rotation));
                 this.meshThrow = false;
-            }
+            }*/
 
-            else if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos())) {
+            if (projectileTrace.size() > 100) {
                 this.meshThrow = false;
             }
         }

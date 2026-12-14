@@ -11,7 +11,7 @@ import java.util.Set;
 public class CollisionResolver {
 
   private static final double slop = 0.01;
-  private static final double percent = 0.5;
+  private static final double percent = 0.1;
 
   private static final double restitution = 0.0;
 
@@ -50,7 +50,7 @@ public class CollisionResolver {
       double inverseMassSum
   ){
 
-    IO.println("DATA PENETRATION : " + collisionData.getPenetration());
+
     double penetration = collisionData.getPenetration();
     /*
     Vector3 difference = new Vector3(bodyB.getPosition())
@@ -75,7 +75,7 @@ public class CollisionResolver {
     Vector3 correction = new Vector3(collisionData.getNormal())
         .scale(correctionMagnitude);
 
-    IO.println("Coorection " + new Vector3(correction).scale(bodyB.getInverseMass()));
+
 
     // Correct body A.
     if (!bodyA.isStatic()) {
@@ -93,26 +93,22 @@ public class CollisionResolver {
       );
     }
 
-    /**
-     *
-     if (!bodyA.isStatic()) {
-     bodyA.setPosition(
-     new Vector3(bodyA.getPosition())
-     .sub(new Vector3(correction).scale(bodyA.getInverseMass()))
-     );
-     }
+    /*
+    if (!bodyA.isStatic()) {
+      bodyA.setPosition(
+              new Vector3(bodyA.getPosition())
+                      .sub(new Vector3(correction).scale(bodyA.getInverseMass()))
+      );
+    }
 
      // Correct body B.
      if (!bodyB.isStatic()) {
-     bodyB.setPosition(
-     new Vector3(bodyB.getPosition())
-     .add(new Vector3(correction).scale(bodyB.getInverseMass()))
-     );
+       bodyB.setPosition(
+               new Vector3(bodyB.getPosition())
+                       .add(new Vector3(correction).scale(bodyB.getInverseMass()))
+       );
      }
-
-
      */
-
 
   }
 
