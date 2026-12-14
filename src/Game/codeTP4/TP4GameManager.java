@@ -239,6 +239,7 @@ public class TP4GameManager {
                     (float) square.getPosition().z
             );
             sketch.fill(square.getColor().getRGB());
+            sketch.noStroke();
             sketch.rectMode(PConstants.CENTER);
             sketch.rect(0, 0, size, size);
             sketch.popMatrix();
