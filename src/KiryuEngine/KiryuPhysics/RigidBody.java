@@ -268,7 +268,7 @@ public class RigidBody {
    * - RigidBody's linear velocity
    */
   public Vector3 getLinearVelocity() {
-    return linearVelocity;
+    return linearVelocity.copy();
   }
   /**
    * @return <font color="yellow">{@link Vector3}</font>
@@ -348,13 +348,13 @@ public class RigidBody {
    * @return @return <font color="yellow">{@link Vector3}</font>
    */
   public Vector3 getAngularVelocity() {
-    return angularVelocity;
+    return angularVelocity.copy();
   }
   /**
    * get the torque
    * @return @return <font color="yellow">{@link Vector3}</font>
    */
-  public Vector3 getTorque() { return torque; }
+  public Vector3 getTorque() { return torque.copy(); }
 
   /**
    * get the inverse of the inertia tensor matrix
@@ -366,7 +366,7 @@ public class RigidBody {
    * @return @return @return <font color="yellow">{@link Vector3}</font>
    */
   public Vector3 getCenterOfMass() {
-    return centerOfMass;
+    return centerOfMass.copy();
   }
   /**
    * get the world space coordinates of the center of mass

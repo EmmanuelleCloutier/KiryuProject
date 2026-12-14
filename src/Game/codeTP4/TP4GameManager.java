@@ -10,6 +10,7 @@ import KiryuEngine.KiryuRendering.ThreeDimentional.MeshRenderer;
 import KiryuEngine.KiryuRendering.ThreeDimentional.OctreeSpheresGenerator;
 import KiryuEngine.KiryuRendering.utils.ColoredSphere;
 import processing.core.PApplet;
+import processing.core.PConstants;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -44,11 +45,8 @@ public class TP4GameManager {
 
     // Récupérateur de cercles pour le tracé de l'octree
     private final OctreeSpheresGenerator octreeSpheres = new OctreeSpheresGenerator();
-
-    //pas besoin de ca, c'est dans le world
-    //collision
-//    private BroadPhase broadPhase;
-//    private NarrowPhase narrowPhase = new NarrowPhase();
+    private final Color DEEPEST_COLOR = new Color(0, 0, 255, 32);
+    private final Color SHALLOWEST_COLOR = new Color(255, 0, 0, 32);
 
     public TP4GameManager(PApplet sketch) {
 
@@ -67,23 +65,11 @@ public class TP4GameManager {
                 1000, world
         );
 
-
-        octreeSpheres.setColors(Color.BLUE, Color.RED, OctreeNode.MAX_DEPTH);
-
+        octreeSpheres.setColors(SHALLOWEST_COLOR, DEEPEST_COLOR, OctreeNode.MAX_DEPTH);
 
         meshRenderer = new MeshRenderer(this.sketch);
         this.projectileOrigin = new Vector3(sketch.width*0.20f,sketch.height/2f, 0);
         setupMesh();
-
-        //cette partie est inutile la broad phase est initialiser dans le world
-        // meme chose pour la narrow phase, il faut juste les enable comme
-        // a la ligne 62-63
-
-        //Détection de collision
-        //Initialiser le broadPhase
-//        this.broadPhase = new BroadPhase(
-//                new Vector3(sketch.width/2, sketch.height/2, 0),
-//                Math.max(sketch.width/2, sketch.height/2) + 100);
 
     }
 
@@ -139,8 +125,6 @@ public class TP4GameManager {
 
         world.updatePhysics(deltaTime);
 
-        //updateCollisionDetection();
-
         //Un Projectile est lancé
         if (this.meshThrow) {
 
@@ -163,21 +147,6 @@ public class TP4GameManager {
             else if (terrain.checkOnGround(this.projectiles[currentProjectile-1].getPos())) {
                 this.meshThrow = false;
             }
-
-            List<ColoredSphere> octreeColoredSpheres = octreeSpheres.getOctreeColoredSpheres(world.getBroadPhase().getOctree());
-            for (ColoredSphere sphere : octreeColoredSpheres) {
-                //IO.println(sphere);
-                sketch.pushMatrix();
-                sketch.translate(
-                        (float) sphere.getCenter().x,
-                        (float) sphere.getCenter().y,
-                        (float) sphere.getCenter().z
-                );
-                sketch.fill(sphere.getColor().getRGB());
-                sketch.sphere((float) sphere.getRadius());
-                sketch.popMatrix();
-            }
-
         }
         if (!this.meshThrow) {
             if (currentProjectile >= projectiles.length) {
@@ -222,39 +191,9 @@ public class TP4GameManager {
         this.currentProjectile = 0;
     }
 
-    //le world update deja les collisions
-
-//    public void updateCollisionDetection() {
-//        /**
-//        //Détection de projectile entre eux
-//        List<RigidBody> rigidBodies = new ArrayList<>();
-//        for (int i = 0; i < currentProjectile; i++) {
-//            rigidBodies.add(projectiles[i].getRigidBody());
-//        }
-//
-//        Set<CollisionPair> pairs = this.broadPhase.detectCollisions(rigidBodies);
-//
-//         //for all pair in pairs
-//         //si narrowPhase.intersect(pair.getA, pair.getB) : résolve la collision
-//
-//        if (pairs.size() > 0) System.out.println("Pairs: " + pairs.size());
-//         */
-//
-//        //Collision plan-projectile
-//
-//        for (int i = 0; i < currentProjectile; i++) {
-//            if (terrain.intersect(narrowPhase, (BoxCollider3D)projectiles[i].getRigidBody().getCollider()) != null) {
-//                //System.out.println("num proj : " + i + " - terrain");
-//            }
-//        }
-//
-//
-//    }
-
 //draw
 
     public void draw() {
-
         sketch.background(125);
         sketch.lights();
 
@@ -289,6 +228,21 @@ public class TP4GameManager {
             }
         }
 
+        // Représenter l'octree
+        List<ColoredSphere> octreeColoredSpheres = octreeSpheres.getOctreeColoredSpheres(world.getBroadPhase().getOctree());
+        for (ColoredSphere sphere : octreeColoredSpheres) {
+            float diameter = (float) sphere.getRadius()*2;
+            sketch.pushMatrix();
+            sketch.translate(
+                    (float) sphere.getCenter().x,
+                    (float) sphere.getCenter().y,
+                    (float) sphere.getCenter().z
+            );
+            sketch.fill(sphere.getColor().getRGB());
+            sketch.ellipse(0, 0, diameter, diameter);
+            sketch.popMatrix();
+        }
+
         //draw the ui
         this.drawUI();
 
@@ -308,7 +262,7 @@ public class TP4GameManager {
         sketch.fill(255);
         sketch.text(scoreText, sketch.width/2f, 32);
 
-        //Tracer la visé
+        //Tracer la visée
         if (this.startShootPosition != null) {
             sketch.line((float)this.startShootPosition.x, (float)this.startShootPosition.y, sketch.mouseX, sketch.mouseY);
         }
