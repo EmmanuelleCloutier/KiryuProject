@@ -29,7 +29,8 @@ public class TerrainTP4 {
 
     private class Mur extends RigidBody {
 
-        float restitution = 0.7f;
+        float restitution = 0.5f;
+        float rotation_restitution = 0.7f;
         int sens = 1;
         int axe = 0; //0 pour y, 1 pour x, 2 pour z
 
@@ -44,29 +45,35 @@ public class TerrainTP4 {
         public void onCollision(RigidBody other) {
             //System.out.println("OOOOOKKKKK " + sens);
 
-//            switch (axe) {
-//                case 0: {
-//                    if (sens*other.getLinearVelocity().y > 0) {
-//                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y*restitution, other.getLinearVelocity().z));
-//                    }
-//                    break;
-//                }
-//                case 1: {
-//                    if (sens*other.getLinearVelocity().x > 0) {
-//                        other.setLinearVelocity(new Vector3(-other.getLinearVelocity().x*restitution, other.getLinearVelocity().y, other.getLinearVelocity().z));
-//                    }
-//                    break;
-//                }
-//                case 2: {
-//                    if (sens*other.getLinearVelocity().z > 0) {
-//                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, other.getLinearVelocity().y, -other.getLinearVelocity().z*restitution));
-//                    }
-//                    break;
-//                }
-//
-//
-//            }
-//
+            switch (axe) {
+                case 0: {
+
+                    if (sens*other.getLinearVelocity().y > 0) {
+                        if (sens > 1) {
+                            other.setLinearVelocity(new Vector3(other.getLinearVelocity().x * (restitution / 2), -other.getLinearVelocity().y * restitution, other.getLinearVelocity().z * (restitution / 2)));
+                        } else {
+                            other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, -other.getLinearVelocity().y * restitution, other.getLinearVelocity().z));
+                        }
+                    }
+                    break;
+                }
+                case 1: {
+                    if (sens*other.getLinearVelocity().x > 0) {
+                        other.setLinearVelocity(new Vector3(-other.getLinearVelocity().x*restitution, other.getLinearVelocity().y, other.getLinearVelocity().z));
+                    }
+                    break;
+                }
+                case 2: {
+                    if (sens*other.getLinearVelocity().z > 0) {
+                        other.setLinearVelocity(new Vector3(other.getLinearVelocity().x, other.getLinearVelocity().y, -other.getLinearVelocity().z*restitution));
+                    }
+                    break;
+                }
+
+
+            }
+            other.setAngularVelocity(new Vector3(other.getAngularVelocity().x*rotation_restitution, other.getAngularVelocity().y*rotation_restitution, other.getAngularVelocity().z*rotation_restitution));
+
 
         }
 

@@ -5,6 +5,7 @@ import KiryuEngine.KiryuMath.Quaternion;
 import KiryuEngine.KiryuMath.Vector3;
 import KiryuEngine.KiryuPhysics.Collision.BoxCollider3D;
 import KiryuEngine.KiryuPhysics.Collision.Collider;
+import KiryuEngine.KiryuPhysics.Collision.Contact;
 import KiryuEngine.KiryuPhysics.RigidBody;
 import KiryuEngine.KiryuPhysics.World;
 import KiryuEngine.KiryuRendering.ThreeDimentional.Mesh;
@@ -19,6 +20,7 @@ public class Projectile3DTP4 {
 
     private Projectile3DTypeTP4 proj_type;
 
+
     private class ProjBody extends RigidBody {
 
 
@@ -31,12 +33,19 @@ public class Projectile3DTP4 {
 
             super.onCollision(other);
             if (!other.isStatic()) {
-                Vector3 normal =  new Vector3(other.getPosition()).sub(this.getPosition());
-                this.addImpulse(normal.reverse(), 10);
+                Vector3 normal =  new Vector3(other.getPosition()).sub(this.getPosition()).normalize();
+
+                //Calcul de la magnitude
+                double MassInverseSum = this.getInverseMass() + other.getInverseMass();
+                Vector3 Vrel = this.getLinearVelocity().copy().sub(other.getLinearVelocity());
+
+                double ImpulseStrenght = Vrel.dotProduct(normal) / MassInverseSum;
+
+                this.addImpulse(normal.copy().reverse(), ImpulseStrenght);
+                this.addTorque(new Contact(this.getCollider(), other.getCollider()).getContactPoint(), normal.copy().scale(ImpulseStrenght).scale(0.02));
             }
         }
     }
-
 
     public Projectile3DTP4(
         Vector3 pos,
@@ -74,16 +83,6 @@ public class Projectile3DTP4 {
         );
 
     }
-
-    /*
-    public void updateProjectile() {
-        if (Math.abs(this.getRigidBody().getLinearVelocity().y) <0.5) {
-            this.rigidBody.isAffectedByGravity(false);
-            //this.rigidBody.setLinearVelocity(Vector3.ZERO_VECTOR.copy());
-        } else {
-            this.rigidBody.isAffectedByGravity(true);
-        }
-    }*/
 
     public Vector3 getPos() {
         return this.rigidBody.getPosition();
