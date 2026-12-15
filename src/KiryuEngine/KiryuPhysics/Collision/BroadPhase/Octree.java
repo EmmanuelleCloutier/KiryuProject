@@ -49,9 +49,9 @@ public class Octree {
         for (BoundingSphere sphere : spheres) {
 
             if (!insert(sphere)) {
-                throw new IllegalArgumentException(
-                    "Bounding sphere is outside the octree"
-                );
+
+                sphere.getRigidBody().markForDestruction(true);
+
             }
         }
     }

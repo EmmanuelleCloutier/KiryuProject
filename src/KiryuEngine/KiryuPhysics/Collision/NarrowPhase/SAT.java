@@ -105,6 +105,9 @@ public class SAT {
 
         for (int i = 0; i < axes.size(); i++) {
             Vector3 axis = axes.get(i).copy().normalize();
+            if (axis.equals(Vector3.ZERO_VECTOR.copy())){
+                continue;
+            }
 
             Projection projA = Projection.project(verticesA, axis);
             Projection projB = Projection.project(verticesB, axis);
@@ -130,8 +133,10 @@ public class SAT {
         }
 
         // Orient normal from boxA toward boxB using box centers
-        Vector3 centerDelta = boxB.getCenter().copy().sub(boxA.getCenter());
-        if (bestAxis.dotProduct(centerDelta) < 0) {
+        Vector3 centerDelta = new Vector3(boxB.getCenter())
+            .sub(boxA.getCenter());
+
+        if (bestAxis.dotProduct(centerDelta) > 0) {
             bestAxis = bestAxis.scale(-1.0);
         }
 
@@ -153,7 +158,7 @@ public class SAT {
         // Deepest vertex of A along +normal and B along -normal
         Vector3 deepestA = getSupportVertex(verticesA, normal);
         Vector3 deepestB = getSupportVertex(verticesB, normal.scale(-1.0));
-        return deepestA.add(deepestB).scale(0.5);
+        return new Vector3(deepestA).add(deepestB).scale(0.5);
     }
 
     private static Vector3 getSupportVertex(List<Vector3> vertices, Vector3 direction) {
